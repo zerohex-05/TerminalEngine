@@ -5,7 +5,13 @@ pkgs.mkShell {
     # C/C++
     clang
     lldb
+
+    # Config
+    pkg-config
     
+    # SDL
+    sdl3
+
     # Build
     meson
     ninja
