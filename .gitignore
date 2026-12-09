@@ -74,6 +74,7 @@ build
 
 # --> Meson
 subprojects/*
+!subprojects/glad
 !subprojects/*.wrap
 
 # --> Blender
