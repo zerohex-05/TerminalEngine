@@ -9,8 +9,10 @@ pkgs.mkShell {
     # Config
     pkg-config
     
-    # SDL
+    # AV
     sdl3
+    mesa
+    mesa_glu
 
     # Build
     meson
