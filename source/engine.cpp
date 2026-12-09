@@ -13,7 +13,7 @@ TerminalEngine::TerminalEngine(TerminalEngineStartupFlags flags) {
     this->window = SDL_CreateWindow(
         flags.window_title, 
         flags.width, flags.height, 
-        SDL_WINDOW_OPENGL
+        0 // SDL_WINDOW_OPENGL
     );
 
     if (window == nullptr) {
@@ -29,7 +29,7 @@ TerminalEngine::~TerminalEngine() {
 }
 
 // Functions
-void TerminalEngine::start() {
+void TerminalEngine::start(std::function<void()> logic, std::function<void()> render) {
     while (this->active) {
         // Clear screen
 
@@ -46,8 +46,10 @@ void TerminalEngine::start() {
         }
 
         // Logic update
+        logic();
 
         // Render update
+        render();
 
         // Swap buffers
     }

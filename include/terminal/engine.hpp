@@ -2,6 +2,8 @@
 #pragma once
 
 // Libraries
+#include <iostream>
+#include <functional>
 #include <SDL3/SDL.h>
 
 // Structures
@@ -18,12 +20,19 @@ private:
 
 public:
     // Variables
+    /// Stores if the engine is currently runnind
     bool active;
 
     // Constructors
+    /// Creates a new engine
+    /// - `flags` -> All startup flags needed (ex: window title)
     TerminalEngine(TerminalEngineStartupFlags flags);
+    /// Automatic deconstructor
     ~TerminalEngine();
 
     // Functions
-    void start();
+    /// Starts the engine loop
+    /// - `logic` -> Lamdba function, logic code
+    /// - `render` -> Lambda function, render code
+    void start(std::function<void()> logic, std::function<void()> render);
 };
