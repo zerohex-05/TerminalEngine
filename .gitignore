@@ -72,6 +72,10 @@ Testing/
 # --> C++
 build
 
+# --> Meson
+subprojects/*
+!subprojects/*.wrap
+
 # --> Blender
 *.blend1
 
