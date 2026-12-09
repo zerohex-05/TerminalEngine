@@ -14,9 +14,9 @@ typedef struct TerminalEngineStartupFlags {
 
 // Classes
 class TerminalEngine {
-private:
-    // Variables
+private:    // Variables
     SDL_Window* window;
+    SDL_GLContext context;
 
 public:
     // Variables
