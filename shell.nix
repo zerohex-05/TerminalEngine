@@ -3,6 +3,7 @@ pkgs.mkShell {
   # Packages
   buildInputs = with pkgs; [
     # C/C++
+    clang-tools
     clang
     lldb
 
