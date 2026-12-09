@@ -1,5 +1,5 @@
 // Header
-#include <engine.hpp>
+#include <terminal/engine.hpp>
 
 // Libraries
 #include <iostream>
@@ -11,5 +11,5 @@ TerminalEngine::TerminalEngine() {
 
 // Functions
 void TerminalEngine::start() {
-    std::cout << "Hello, Terminal Engine!";
+    std::cout << "Hello, Terminal Engine!\n";
 }
