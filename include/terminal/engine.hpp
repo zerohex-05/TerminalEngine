@@ -1,6 +1,9 @@
 // Define once
 #pragma once
 
+// Modules
+#include "terminal/time.hpp"
+
 // Libraries
 #include <functional>
 #include <SDL3/SDL.h>
@@ -17,15 +20,13 @@ private:    // Variables
     SDL_Window* window;
     SDL_GLContext context;
 
-    Uint32 prev_time;
 
 public:
     // Variables
     /// Stores if the engine is currently runnind
     bool active;
-
-    /// Stores the DeltaTime of the engine
-    static float delta_time;
+    /// Stores all info relating to time
+    static Terminal::Time time;
 
     // Constructors
     /// Creates a new engine

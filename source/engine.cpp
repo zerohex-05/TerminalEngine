@@ -9,7 +9,7 @@
 #include <SDL3/SDL_opengl.h>
 
 // Variables
-float Engine::delta_time = 0;
+Terminal::Time Engine::time;
 
 // Constructors
 Engine::Engine(EngineStartupFlags flags) {
@@ -49,7 +49,6 @@ Engine::Engine(EngineStartupFlags flags) {
     glClearColor(0,0,0, 1);
     glViewport(0, 0, flags.width, flags.height);
 
-    this->prev_time = SDL_GetTicks();
     this->active = true;
 }
 Engine::~Engine() {
@@ -77,9 +76,7 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
         }
 
         // Logic update
-        Uint32 current_time = SDL_GetTicks();
-        Engine::delta_time = (current_time - this->prev_time) / 1000.0f;
-        this->prev_time = current_time;
+        this->time.update();
         logic();
 
         // Render update
