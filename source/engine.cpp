@@ -41,10 +41,13 @@ Engine::Engine(EngineStartupFlags flags) {
         throw 1;
     }
     
-    glEnable(GL_COLOR_BUFFER_BIT);
-    glClearColor(0,0,0, 1);
-    glEnable(GL_BLEND);
+    glEnable(GL_COLOR_BUFFER_BIT | GL_DEPTH_TEST | GL_CULL_FACE | GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+    glCullFace(GL_BACK);
+    glCullFace(GL_BACK);
+    glDepthFunc(GL_LESS);
+    glClearColor(0,0,0, 1);
+    glViewport(0, 0, flags.width, flags.height);
 
     this->prev_time = SDL_GetTicks();
     this->active = true;
