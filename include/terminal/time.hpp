@@ -10,12 +10,15 @@ namespace Terminal {
 
   public:
     // Variables
+    /// Stores current Delta Time for program
     float delta_time;
 
     // Constructors
+    /// Creates a time handler
     Time();
 
     // Functions
+    /// Updates the time handler
     void update();
   };
 }
