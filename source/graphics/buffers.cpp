@@ -40,9 +40,9 @@ void VertexArrayObject::add_pointer(GLuint index, GLuint size, GLuint stride, GL
 void VertexArrayObject::enable() {
   glBindVertexArray(this->id);
 }
-void VertexArrayObject::draw() {
+void VertexArrayObject::draw(unsigned points) {
   this->enable();
-  glDrawElements(GL_TRIANGLES, 3, GL_UNSIGNED_INT, 0);
+  glDrawElements(GL_TRIANGLES, points, GL_UNSIGNED_INT, 0);
 }
 void VertexBufferObject::set_data(void* data, GLsizeiptr size) {
   this->enable();

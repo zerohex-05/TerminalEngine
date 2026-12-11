@@ -29,7 +29,7 @@ namespace Terminal::Graphics {
     /// Enables the VAO
     void enable();
     /// TEMP: this is for debugging
-    void draw();
+    void draw(unsigned points);
   };
   class VertexBufferObject {
   private:
