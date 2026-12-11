@@ -1,7 +1,7 @@
 project('terminal', 'cpp', default_options : ['cpp_std=c++20', 'warning_level=3'])
 
 incdir = include_directories('include')
-sources = files('source/engine.cpp', 'source/time.cpp')
+sources = files('source/engine.cpp', 'source/time.cpp', 'source/assets.cpp', 'source/graphics/shader.cpp')
 
 sdl3_dep = dependency('sdl3')
 opengl_dep = dependency('gl')
