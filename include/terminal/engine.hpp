@@ -3,6 +3,7 @@
 
 // Modules
 #include "terminal/time.hpp"
+#include "vectors.hpp"
 
 // Libraries
 #include <functional>
@@ -27,6 +28,8 @@ public:
     bool active;
     /// Stores all info relating to time
     static Terminal::Time time;
+    /// Stores size of window
+    static Terminal::Vector2 window_size;
 
     // Constructors
     /// Creates a new engine

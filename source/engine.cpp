@@ -10,12 +10,14 @@
 
 // Variables
 Terminal::Time Engine::time;
+Terminal::Vector2 Engine::window_size;
 
 // Constructors
 Engine::Engine(EngineStartupFlags flags) {
     // Init SDL3
     SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
 
+    this->window_size = Terminal::Vector2(flags.width, flags.height);
     this->window = SDL_CreateWindow(
         flags.window_title, 
         flags.width, flags.height, 
@@ -41,13 +43,18 @@ Engine::Engine(EngineStartupFlags flags) {
         throw 1;
     }
     
-    glEnable(GL_COLOR_BUFFER_BIT | GL_DEPTH_TEST | GL_CULL_FACE | GL_BLEND);
+    glEnable(GL_COLOR_BUFFER_BIT);
+    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_CULL_FACE);
+    glEnable(GL_BLEND);
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-    glCullFace(GL_BACK);
-    glCullFace(GL_BACK);
     glDepthFunc(GL_LESS);
+    glCullFace(GL_BACK);
+    glFrontFace(GL_CCW);
     glClearColor(0,0,0, 1);
     glViewport(0, 0, flags.width, flags.height);
+
+    SDL_Log("depth_test=%d cull=%d\n", glIsEnabled(GL_DEPTH_TEST), glIsEnabled(GL_CULL_FACE));
 
     this->active = true;
 }
@@ -61,7 +68,7 @@ Engine::~Engine() {
 void Engine::start(std::function<void()> logic, std::function<void()> render) {
     while (this->active) {
         // Clear screen
-        glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         // Poll update
         SDL_Event event;
