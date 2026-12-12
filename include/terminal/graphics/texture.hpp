@@ -14,7 +14,10 @@ namespace Terminal::Graphics {
 
   public:
     // Constructors
+    /// Creates a new texture from a path
     Texture(const char* path);
+    /// Creates a new texture from raw data
+    Texture(const uint8_t* pixels, int w, int h, int c);
     ~Texture();
 
     // Functions
