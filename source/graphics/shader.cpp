@@ -9,13 +9,10 @@
 
 // Libraries
 #include <SDL3/SDL_log.h>
+#include <cstring>
 
 // Namespace
 using namespace Terminal::Graphics;
-
-// Variables
-std::vector<Shader> shaders;
-unsigned active_shader;
 
 // Constructors
 Shader::Shader(const char* name, const char* vert_file, const char* frag_file) {
@@ -44,7 +41,7 @@ Shader::Shader(const char* name, const char* vert_file, const char* frag_file) {
   glCompileShader(frag_shader);
   glGetShaderiv(frag_shader, GL_COMPILE_STATUS, &success);
   if (!success) {
-    glGetShaderInfoLog(vert_shader, 512, NULL, info);
+    glGetShaderInfoLog(frag_shader, 512, NULL, info);
     SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to compile shader %s\n", info);
     throw 1;
   }
@@ -56,17 +53,19 @@ Shader::Shader(const char* name, const char* vert_file, const char* frag_file) {
   glDeleteShader(vert_shader);
   glDeleteShader(frag_shader);
 
+  glGetProgramiv(this->id, GL_LINK_STATUS, &success);
+  if (!success) {
+    glGetProgramInfoLog(this->id, 512, NULL, info);
+    SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to link program %s\n", info);
+    throw 1;
+  }
+
   this->enable();
   Terminal::Graphics::all_shaders.push_back(this);
 }
 Shader::~Shader() {
   for (unsigned i = 0; i < Terminal::Graphics::all_shaders.size(); i++) {
-    if (Terminal::Graphics::all_shaders[i] == nullptr) {
-      SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "Tried accessing invalid address (segfault recovery)");
-      continue;
-    }
-    if (name != Terminal::Graphics::all_shaders[i]->name) continue;
-
+    if (strcmp(name, all_shaders[i]->name) != 0) continue;
     Terminal::Graphics::all_shaders.erase(Terminal::Graphics::all_shaders.begin() + i);
   }
 
@@ -86,11 +85,7 @@ void Shader::enable() {
 // Functions
 void Terminal::Graphics::enable_shader(const char* name) {
   for (unsigned i = 0; i < Terminal::Graphics::all_shaders.size(); i++) {
-    if (Terminal::Graphics::all_shaders[i] == nullptr) {
-      SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "Tried accessing invalid address (segfault recovery)");
-      continue;
-    }
-    if (name != Terminal::Graphics::all_shaders[i]->name) continue;
-    Terminal::Graphics::all_shaders[Terminal::Graphics::active_shader]->enable();
+    if (strcmp(name, all_shaders[i]->name) != 0) continue;    
+    Terminal::Graphics::all_shaders[i]->enable();
   }
 }

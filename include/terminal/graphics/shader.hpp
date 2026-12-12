@@ -29,9 +29,9 @@ namespace Terminal::Graphics {
 
   // Variables
   /// All shaders that are active
-  static std::vector<Shader*> all_shaders;
+  inline std::vector<Shader*> all_shaders;
   /// GL ID of the active shader
-  static unsigned active_shader;
+  inline unsigned active_shader;
 
   // Functions
   /// Enables a shader based on it's name
