@@ -56,6 +56,8 @@ Texture::Texture(const uint8_t* pixels, int w, int h, int c) {
   glTexImage2D(GL_TEXTURE_2D, 0, fmt, w, h, 0, fmt, GL_UNSIGNED_BYTE, pixels);
   glGenerateMipmap(GL_TEXTURE_2D);
   glBindTexture(GL_TEXTURE_2D, 0);
+
+  this->text_uni = glGetUniformLocation(active_shader, "tex0");
 }
 Texture::~Texture() {
   glDeleteTextures(1, &this->id);
