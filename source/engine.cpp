@@ -1,4 +1,5 @@
 // Header
+#include <SDL3/SDL_render.h>
 #include <SDL3/SDL_video.h>
 #include <terminal/engine.hpp>
 
@@ -35,6 +36,9 @@ Engine::Engine(EngineStartupFlags flags) {
         SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to create OpenGL Context %s\n", SDL_GetError());
         throw 1;
     }
+    SDL_GL_MakeCurrent(window, this->context);
+    if (!SDL_GL_SetSwapInterval(-1)) // Adaptive
+        SDL_GL_SetSwapInterval(1); // Standard
 
     if (!gladLoadGLLoader([](const char* name) -> void* {
                               return reinterpret_cast<void*>(SDL_GL_GetProcAddress(name));
@@ -42,7 +46,7 @@ Engine::Engine(EngineStartupFlags flags) {
         SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to init GLAD");
         throw 1;
     }
-    
+
     glEnable(GL_COLOR_BUFFER_BIT);
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);

@@ -1,17 +1,20 @@
 // Define once
 #pragma once
 
+// Libraries
+#include <cstdint>
+
 // Namespace
 namespace Terminal {
   class Time {
   private:
     // Variables
-    double prev_time;
+    uint64_t prev_time;
 
   public:
     // Variables
     /// Stores current Delta Time for program
-    float delta_time;
+    float delta_time = 0.0f;
 
     // Constructors
     /// Creates a time handler

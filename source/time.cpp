@@ -1,4 +1,5 @@
 // Header
+#include "SDL3/SDL_timer.h"
 #include <terminal/time.hpp>
 
 // Libraries
@@ -9,13 +10,16 @@ using namespace Terminal;
 
 // Constructors
 Time::Time() {
-  this->prev_time = SDL_GetTicks();
+  this->prev_time = SDL_GetPerformanceCounter();
   this->update();
 }
 
 // Functions
 void Time::update() {
-  double current_time = SDL_GetTicks();
-  this->delta_time = (current_time - this->prev_time) / 1000.0f;
-  this->prev_time = current_time;
+  const uint64_t now = SDL_GetPerformanceCounter();
+  this->delta_time = static_cast<float>(
+      static_cast<double>(now - this->prev_time) /
+      static_cast<double>(SDL_GetPerformanceFrequency())
+  );
+  this->prev_time = now;
 }
