@@ -54,8 +54,6 @@ Engine::Engine(EngineStartupFlags flags) {
     glClearColor(0,0,0, 1);
     glViewport(0, 0, flags.width, flags.height);
 
-    SDL_Log("depth_test=%d cull=%d\n", glIsEnabled(GL_DEPTH_TEST), glIsEnabled(GL_CULL_FACE));
-
     this->active = true;
 }
 Engine::~Engine() {

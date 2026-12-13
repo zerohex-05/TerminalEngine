@@ -175,11 +175,6 @@ Model::Model(const char* path) : position(), scale(1.0f, 1.0f, 1.0f) {
 
       const tg3_texture_info& bct = model.materials[prim->material]
         .pbr_metallic_roughness.base_color_texture;
-      SDL_Log("prim %u: mat=%d tex=%d tex_coord=%d | uv type=%d comp=%d n=%llu",
-        x, prim->material, bct.index, bct.tex_coord,
-        uv ? uv->type : -1, uv ? uv->component_type : -1,
-        (unsigned long long)(uv ? uv->count : 0));
-
       this->submeshes.push_back({
         draw_offset,
         (uint32_t)indicies.size() - draw_offset,
