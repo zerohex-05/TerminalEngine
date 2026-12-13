@@ -302,6 +302,21 @@ Skeletal::Skeletal(const char* path) {
     }
   }
 
+  // Textures
+  this->textures.assign(model.images_count, nullptr);
+  for (uint32_t k = 0; k < model.images_count; ++k) {
+    const tg3_image& im = model.images[k];
+    if (im.buffer_view < 0) continue;
+    const tg3_buffer_view& bv = model.buffer_views[im.buffer_view];
+    const uint8_t* enc = model.buffers[bv.buffer].data.data + bv.byte_offset;
+    int w, h, c;
+    stbi_set_flip_vertically_on_load(false);
+    unsigned char* px = stbi_load_from_memory(enc, (int)bv.byte_length, &w, &h, &c, 4);
+    if (!px) { SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "stb failed on image %u", k); continue; }
+    this->textures[k] = new Texture(px, w, h, 4);
+    stbi_image_free(px);
+  }
+
   // Skinned verticies
   std::vector<int32_t> ozz_of_gltf_joint(skin.joints_count, 0);
   for (uint32_t j = 0; j < skin.joints_count; ++j) {
@@ -438,21 +453,6 @@ Skeletal::Skeletal(const char* path) {
   for (uint32_t j = 0; j < joint_count; ++j) {
     float* m = &bone_palette[j * 16];
     m[0] = m[5] = m[10] = m[15] = 1.0f;
-  }
-
-  // Textures
-  this->textures.assign(model.images_count, nullptr);
-  for (uint32_t k = 0; k < model.images_count; ++k) {
-    const tg3_image& im = model.images[k];
-    if (im.buffer_view < 0) continue;
-    const tg3_buffer_view& bv = model.buffer_views[im.buffer_view];
-    const uint8_t* enc = model.buffers[bv.buffer].data.data + bv.byte_offset;
-    int w, h, c;
-    stbi_set_flip_vertically_on_load(false);
-    unsigned char* px = stbi_load_from_memory(enc, (int)bv.byte_length, &w, &h, &c, 4);
-    if (!px) { SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "stb failed on image %u", k); continue; }
-    this->textures[k] = new Texture(px, w, h, 4);
-    stbi_image_free(px);
   }
 
   // GPU
