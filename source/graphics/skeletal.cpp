@@ -151,30 +151,12 @@ Skeletal::Skeletal(const char* path) {
   int32_t next_joint = 0;
   const int32_t root = skin.skeleton >= 0 ? skin.skeleton : find_skin_root(model, skin);
   build_joint(model, root, this->joint_of_node, raw_skel.roots[0], next_joint);
-  uint32_t mapped = 0;
-  for (uint32_t j = 0; j < skin.joints_count; ++j)
-    if (this->joint_of_node[skin.joints[j]] >= 0) ++mapped;
-  SDL_Log("mapped %u / %u skin joints", mapped, skin.joints_count);
   ozz::animation::offline::SkeletonBuilder skel_builder;
   this->skeleton = skel_builder(raw_skel);
   if (!this->skeleton) { SDL_LogError(SDL_LOG_CATEGORY_GPU, "ozz: skeleton rejected"); }
-  if (this->skeleton) {
-    auto parents = this->skeleton->joint_parents();
-    auto names   = this->skeleton->joint_names();
-    for (uint32_t i = 0; i < this->skeleton->num_joints(); ++i)
-      SDL_Log("ozz joint %u name=%s parent=%d", i,
-        names[i] ? names[i] : "(null)", (int)parents[i]);
-  }
-  for (uint32_t i = 0; i < model.nodes_count; ++i)
-    if (this->joint_of_node[i] >= 0)
-      SDL_Log("node %u (%s) -> our joint %d", i,
-        std::string(model.nodes[i].name.data, model.nodes[i].name.len).c_str(),
-        this->joint_of_node[i]);
 
   // Animations
   const uint32_t joint_count = this->skeleton ? this->skeleton->num_joints() : 0;
-  SDL_Log("ozz skeleton: %u joints, %u glTF skins joints",
-    joint_count, skin.joints_count);
   for (uint32_t a = 0; a < model.animations_count; ++a) {
     const tg3_animation& anim = model.animations[a];
     ozz::animation::offline::RawAnimation raw_anim;
@@ -192,20 +174,11 @@ Skeletal::Skeletal(const char* path) {
       if (time_acc.buffer_view < 0 || val_acc.buffer_view < 0) continue;
       AccView tv = acc_view(model, time_acc);
       AccView vv = acc_view(model, val_acc);
-      SDL_Log("chan %u node=%d path=%s in=%d out=%d | tstride=%u vstride=%u vcomps=%u vboff=%llu bvoff=%llu bvstride=%u",
-        c, node, path, s.input, s.output,
-        tv.stride, vv.stride, vv.components,
-        (unsigned long long)val_acc.byte_offset,
-        (unsigned long long)model.buffer_views[val_acc.buffer_view].byte_offset,
-        model.buffer_views[val_acc.buffer_view].byte_stride);
       const std::string path(ch.target.path.data, ch.target.path.len);
       const bool is_step = (s.interpolation.len == 4 &&
         memcmp(s.interpolation.data, "STEP", 4) == 0);
       const bool is_cubic = (s.interpolation.len == 10 &&
         memcmp(s.interpolation.data, "CUBICSPLINE", 10) == 0);
-      if (is_cubic)
-        SDL_LogWarn(SDL_LOG_CATEGORY_SYSTEM,
-          "anim %u channel %u: CUBICSPLINE treated as LINEAR", a, c);
       uint64_t nkeys = std::min(time_acc.count, val_acc.count);
       for (uint64_t k = 0; k < nkeys; ++k) {
         const uint64_t vi = is_cubic ? (k * 3 + 1) : k;
@@ -246,56 +219,12 @@ Skeletal::Skeletal(const char* path) {
 
     if (raw_anim.duration <= 0.0f) continue;
     if (!raw_anim.Validate()) {
-      uint32_t nonempty = 0;
-      float first_t = -1.0f, last_t = -1.0f;
-      for (const auto& tr : raw_anim.tracks) {
-        if (!tr.rotations.empty()) {
-          ++nonempty;
-          if (first_t < 0.0f) first_t = tr.rotations.front().time;
-          last_t = tr.rotations.back().time;
-        }
-      }
-      SDL_LogError(SDL_LOG_CATEGORY_SYSTEM,
-                   "anim %u invalid: duration=%.4f tracks=%zu nonempty=%u t=%.4f..%.4f",
-                   a, raw_anim.duration, raw_anim.tracks.size(), nonempty,
-                   first_t, last_t);
-      for (size_t t = 0; t < raw_anim.tracks.size(); ++t) {
-        const auto& tr = raw_anim.tracks[t];
-        auto check = [&](const char* what, const auto& keys) {
-          float prev = -1.0f;
-          for (size_t k = 0; k < keys.size(); ++k) {
-            if (!(keys[k].time > prev))
-              SDL_Log("  track %zu %s key %zu: %.4f not > %.4f", t, what, k,
-                      keys[k].time, prev);
-            if (keys[k].time < 0.0f || keys[k].time > raw_anim.duration)
-              SDL_Log("  track %zu %s key %zu: %.4f out of range", t, what, k,
-                      keys[k].time);
-            prev = keys[k].time;
-          }
-        };
-        check("T", tr.translations);
-        check("R", tr.rotations);
-        check("S", tr.scales);
-      }
+      SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "animation %u is invalid", a);
       continue;
-    }
-    if (!raw_anim.tracks[21].translations.empty()) {
-      const auto& k0 = raw_anim.tracks[21].translations[0];
-      SDL_Log("anim %u j21 T[0]=(%.3f %.3f %.3f) t=%.3f  rest=(%.3f %.3f %.3f)", a,
-              k0.value.x, k0.value.y, k0.value.z, k0.time,
-              model.nodes[21].translation[0], model.nodes[21].translation[1],
-              model.nodes[21].translation[2]);
-    }
-    if (!raw_anim.tracks[21].rotations.empty()) {
-      const auto& k0 = raw_anim.tracks[21].rotations[0];
-      SDL_Log("anim %u j21 R[0]=(%.3f %.3f %.3f %.3f)", a,
-              k0.value.x, k0.value.y, k0.value.z, k0.value.w);
     }
     ozz::animation::offline::AnimationBuilder anim_builder;
     ozz::unique_ptr<ozz::animation::Animation> built = anim_builder(raw_anim);
     if (built) {
-      SDL_Log("animation %u built: %s", a,
-              std::string(anim.name.data, anim.name.len).c_str());
       this->animations.push_back(std::move(built));
     } else {
       SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "animation %u rejected by ozz", a);
@@ -433,17 +362,6 @@ Skeletal::Skeletal(const char* path) {
         ibm.cols[c] = ozz::math::simd_float4::LoadPtrU(m + c * 4);
       inverse_bind[ozz_of_gltf_joint[j]] = ibm;
     }
-    auto dump_ibm = [&](int j) {
-      float f[16];
-      ozz::math::StorePtrU(inverse_bind[j].cols[0], f + 0);
-      ozz::math::StorePtrU(inverse_bind[j].cols[1], f + 4);
-      ozz::math::StorePtrU(inverse_bind[j].cols[2], f + 8);
-      ozz::math::StorePtrU(inverse_bind[j].cols[3], f + 12);
-      SDL_Log("ibm[%d] r0=%.3f %.3f %.3f r3=%.3f %.3f %.3f",
-              j, f[0], f[1], f[2], f[12], f[13], f[14]);
-    };
-    dump_ibm(6);
-    dump_ibm(21);
   }
   if (skin.inverse_bind_matrices < 0)
     SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "skin has NO inverse bind matrices");
@@ -484,8 +402,6 @@ Skeletal::Skeletal(const char* path) {
       for (int32_t cur = (int32_t)i; cur >= 0; cur = parent[cur])
         g = node_local(model.nodes[cur]) * g;
       this->inverse_mesh = glm::inverse(g);
-      SDL_Log("mesh node %u global t=(%.3f %.3f %.3f)",
-        i, g[3][0], g[3][1], g[3][2]);
       break;
     }
   }
@@ -539,12 +455,6 @@ void Skeletal::update() {
   }
 }
 void Skeletal::draw() {
-  GLint cur = 0;
-  glGetIntegerv(GL_CURRENT_PROGRAM, &cur);
-  static bool once = false;
-  if (!once) { once = true;
-    SDL_Log("current program=%d, uniforms came from %u",
-            cur, Terminal::Graphics::active_shader); }
   glm::mat4 model(1.0f);
   
   model = glm::translate(model, to_glm(this->position));
@@ -559,22 +469,10 @@ void Skeletal::draw() {
   if (this->bone_uni != (GLuint)-1 && !this->bone_palette.empty()) {
     glUniformMatrix4fv(this->bone_uni, (GLsizei)(this->bone_palette.size() / 16),
       GL_FALSE, this->bone_palette.data());
-    static bool once = false;
-    if (!once) { once = true;
-      auto dump_p = [&](int j) {
-        const float* m = &this->bone_palette[j * 16];
-        SDL_Log("pal[%d] t=(%.3f %.3f %.3f) s=%.3f", j, m[12], m[13], m[14],
-                sqrtf(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]));
-      };
-      dump_p(6); dump_p(21);
-    }
   }
 
   this->array.enable();
   for (const SubMesh& s : this->submeshes) {
-    static bool once = false;
-    if (!once) { once = true;
-      SDL_Log("submesh offset=%u count=%u", s.offset, s.count); }
     if (s.texture) s.texture->enable();
     glDrawElements(GL_TRIANGLES, s.count, GL_UNSIGNED_INT,
       (void*)(s.offset * sizeof(uint32_t)));
