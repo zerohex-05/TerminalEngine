@@ -19,6 +19,7 @@ pkgs.mkShell {
     # Build
     meson
     ninja
+    cmake
   ];
 
   # Commands
@@ -38,5 +39,6 @@ pkgs.mkShell {
     echo "🔧 ===- Terminal Development Environment -=== 🔧"
     echo " • Clang Compiler"
     echo " • Meson Builder"
+    echo " • CMake Builder"
   '';
 }
