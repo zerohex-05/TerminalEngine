@@ -1,16 +1,24 @@
+/*
+    --- ATTENTION ---
+  This source file is a black box - it just works! 
+*/
+
 // GLAD
 #include <glad/glad.h>
 
 // Header
 #include <terminal/graphics/model.hpp>
 
-// Namespace
-using namespace Terminal::Graphics;
 
 // Modules
 #include <terminal/assets.hpp>
 #include <terminal/graphics/buffers.hpp>
 #include <terminal/graphics/shader.hpp>
+#include <terminal/graphics/gltf_common.hpp>
+
+// Namespace
+using namespace Terminal::Graphics;
+using namespace Terminal::Graphics::gltf;
 
 // Libraries
 #include <SDL3/SDL_log.h>
@@ -25,39 +33,8 @@ using namespace Terminal::Graphics;
 // Constants
 #define RAD2DEG 57.29578f
 
-// Structures
-struct AttrView { const uint8_t* base; uint32_t stride; };
-
-// Functions (Helpers)
-const tg3_accessor* find_accessor(const tg3_model& model, const tg3_primitive& prim, const char* semantic) {
-  for (uint32_t i = 0; i < prim.attributes_count; i++) {
-    const tg3_str_int_pair& p = prim.attributes[i];
-    if (p.key.len == (uint32_t)strlen(semantic)
-      && memcmp(p.key.data, semantic, p.key.len) == 0) {
-      return &model.accessors[p.value];
-    }
-  }
-  return nullptr;
-}
-static uint32_t comp_size(uint32_t ct) {
-  switch (ct) {
-    case TG3_COMPONENT_TYPE_BYTE:
-    case TG3_COMPONENT_TYPE_UNSIGNED_BYTE: return 1;
-    case TG3_COMPONENT_TYPE_SHORT:
-    case TG3_COMPONENT_TYPE_UNSIGNED_SHORT: return 2;
-    default: return 4;
-  };
-}
-AttrView attr_view(const tg3_model& m, const tg3_accessor& a) {
-  const tg3_buffer_view& bv = m.buffer_views[a.buffer_view];
-  uint32_t n = (a.type == TG3_TYPE_VEC3 ? 3 : a.type == TG3_TYPE_VEC2 ? 2 : 4);
-  return { m.buffers[bv.buffer].data.data + bv.byte_offset + a.byte_offset,
-    bv.byte_stride ? bv.byte_stride : comp_size(a.component_type) * n
-  };
-}
-
 // Constructors
-Model::Model(const char* path) : position(), scale(1.0f, 1.0f, 1.0f) {
+Model::Model(const char* path) {
   std::string file = Terminal::load_file(path);
   
   tg3_parse_options opts;
@@ -173,8 +150,6 @@ Model::Model(const char* path) : position(), scale(1.0f, 1.0f, 1.0f) {
         }
       }
 
-      const tg3_texture_info& bct = model.materials[prim->material]
-        .pbr_metallic_roughness.base_color_texture;
       this->submeshes.push_back({
         draw_offset,
         (uint32_t)indicies.size() - draw_offset,
@@ -202,6 +177,7 @@ Model::Model(const char* path) : position(), scale(1.0f, 1.0f, 1.0f) {
   tg3_error_stack_free(&errors);
 
   this->model_uni = glGetUniformLocation(active_shader, "cam_model");
+  this->skinned_uni = glGetUniformLocation(active_shader, "u_skinned");
 }
 Model::~Model() {
   for (Texture* t : this->textures) delete t;
@@ -215,9 +191,11 @@ void Model::draw() {
   model = glm::rotate(model, -this->rotation.y / RAD2DEG, glm::vec3(0,1,0));
   model = glm::rotate(model, this->rotation.z / RAD2DEG, glm::vec3(0,0,1));
   model = glm::scale(model, to_glm(this->scale));
-    glUniformMatrix4fv(
-    this->model_uni, 1, GL_FALSE, glm::value_ptr(model)
-  );
+  
+  if (this->model_uni != (GLuint)-1)
+    glUniformMatrix4fv(this->model_uni, 1, GL_FALSE, glm::value_ptr(model));
+  if (this->skinned_uni != (GLuint)-1)
+    glUniform1i(this->skinned_uni, 0);
 
   this->array.enable();
   for (const SubMesh& s : this->submeshes) {
