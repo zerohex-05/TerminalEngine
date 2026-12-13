@@ -12,7 +12,8 @@ sources = files(
   'source/graphics/shader.cpp',
   'source/graphics/buffers.cpp',
   'source/graphics/texture.cpp',
-  'source/graphics/model.cpp'
+  'source/graphics/model.cpp',
+  'source/graphics/skeletal.cpp'
 )
 
 sdl3_dep = dependency('sdl3')
