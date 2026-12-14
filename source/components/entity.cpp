@@ -13,42 +13,42 @@ using namespace Terminal::Components;
 // Constructors
 Entity::Entity() { }
 Entity::Entity(const char* path) {
-  this->model = new Graphics::Model(path);
+  model = new Graphics::Model(path);
 }
 Entity::Entity(SkeletalEntityOpts opts) {
-  this->skeletal = new Graphics::Skeletal(opts.file_path.c_str());
-  this->skeletal->animation(opts.current_animation);
-  this->animation_names = opts.animation_names;
+  skeletal = new Graphics::Skeletal(opts.file_path.c_str());
+  skeletal->animation(opts.current_animation);
+  animation_names = opts.animation_names;
 }
 Entity::~Entity() {
-  if (this->model) delete this->model;
-  if (this->skeletal) delete this->skeletal;
+  if (model) delete model;
+  if (skeletal) delete skeletal;
 }
 
 // Functions
 void Entity::set_anim(std::string name) {
   if (typeid(*this) != typeid(Entity)) return;
-  if (this->skeletal == nullptr) return;
+  if (skeletal == nullptr) return;
   unsigned index = 0;
-  for (index = 0; index < this->animation_names.size(); index++) {
-    if (this->animation_names[index] == name) break;
+  for (index = 0; index < animation_names.size(); index++) {
+    if (animation_names[index] == name) break;
   }
-  this->skeletal->animation(index);
+  skeletal->animation(index);
 }
 void Entity::update() {
-  if (this->model) {
-    this->model->position = position;
-    this->model->rotation = rotation;
-    this->model->scale = scale;
+  if (model) {
+    model->position = position;
+    model->rotation = rotation;
+    model->scale = scale;
   }
-  if (this->skeletal) {
-    this->skeletal->position = position;
-    this->skeletal->rotation = rotation;
-    this->skeletal->scale = scale;
-    this->skeletal->update();
+  if (skeletal) {
+    skeletal->position = position;
+    skeletal->rotation = rotation;
+    skeletal->scale = scale;
+    skeletal->update();
   }
 }
 void Entity::draw() {
-  if (this->model) this->model->draw();
-  if (this->skeletal) this->skeletal->draw();
+  if (model) model->draw();
+  if (skeletal) skeletal->draw();
 }

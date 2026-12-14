@@ -16,7 +16,7 @@ using namespace Terminal::Graphics;
 
 // Constructors
 Shader::Shader(const char* name, const char* vert_file, const char* frag_file) {
-  this->name = name;
+  name = name;
 
   int success;
   char info[512];
@@ -46,21 +46,21 @@ Shader::Shader(const char* name, const char* vert_file, const char* frag_file) {
     throw 1;
   }
 
-  this->id = glCreateProgram();
-  glAttachShader(this->id, vert_shader);
-  glAttachShader(this->id, frag_shader);
-  glLinkProgram(this->id);
+  id = glCreateProgram();
+  glAttachShader(id, vert_shader);
+  glAttachShader(id, frag_shader);
+  glLinkProgram(id);
   glDeleteShader(vert_shader);
   glDeleteShader(frag_shader);
 
-  glGetProgramiv(this->id, GL_LINK_STATUS, &success);
+  glGetProgramiv(id, GL_LINK_STATUS, &success);
   if (!success) {
-    glGetProgramInfoLog(this->id, 512, NULL, info);
+    glGetProgramInfoLog(id, 512, NULL, info);
     SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to link program %s\n", info);
     throw 1;
   }
 
-  this->enable();
+  enable();
   Terminal::Graphics::all_shaders.push_back(this);
 }
 Shader::~Shader() {
@@ -69,17 +69,17 @@ Shader::~Shader() {
     Terminal::Graphics::all_shaders.erase(Terminal::Graphics::all_shaders.begin() + i);
   }
 
-  if (Terminal::Graphics::active_shader == this->id) {
+  if (Terminal::Graphics::active_shader == id) {
     Terminal::Graphics::active_shader = 0;
     glUseProgram(0);
   }
-  glDeleteProgram(this->id);
+  glDeleteProgram(id);
 }
 
 // Functions (Classes)
 void Shader::enable() {
-  Terminal::Graphics::active_shader = this->id;
-  glUseProgram(this->id);
+  Terminal::Graphics::active_shader = id;
+  glUseProgram(id);
 }
 
 // Functions

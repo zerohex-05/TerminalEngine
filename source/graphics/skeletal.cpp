@@ -144,19 +144,19 @@ Skeletal::Skeletal(const char* path) {
 
   // Joint Mapping
   const tg3_skin& skin = model.skins[0];
-  this->joint_of_node.assign(model.nodes_count, -1);
+  joint_of_node.assign(model.nodes_count, -1);
   ozz::animation::offline::RawSkeleton raw_skel;
   raw_skel.roots.resize(1);
 
   int32_t next_joint = 0;
   const int32_t root = skin.skeleton >= 0 ? skin.skeleton : find_skin_root(model, skin);
-  build_joint(model, root, this->joint_of_node, raw_skel.roots[0], next_joint);
+  build_joint(model, root, joint_of_node, raw_skel.roots[0], next_joint);
   ozz::animation::offline::SkeletonBuilder skel_builder;
-  this->skeleton = skel_builder(raw_skel);
-  if (!this->skeleton) { SDL_LogError(SDL_LOG_CATEGORY_GPU, "ozz: skeleton rejected"); }
+  skeleton = skel_builder(raw_skel);
+  if (!skeleton) { SDL_LogError(SDL_LOG_CATEGORY_GPU, "ozz: skeleton rejected"); }
 
   // Animations
-  const uint32_t joint_count = this->skeleton ? this->skeleton->num_joints() : 0;
+  const uint32_t joint_count = skeleton ? skeleton->num_joints() : 0;
   for (uint32_t a = 0; a < model.animations_count; ++a) {
     const tg3_animation& anim = model.animations[a];
     ozz::animation::offline::RawAnimation raw_anim;
@@ -165,8 +165,8 @@ Skeletal::Skeletal(const char* path) {
     for (uint32_t c = 0; c < anim.channels_count; ++c) {
       const tg3_animation_channel& ch = anim.channels[c];
       const int32_t node = ch.target.node;
-      if (node < 0 || node >= (int32_t)this->joint_of_node.size()) continue;
-      const int32_t joint = this->joint_of_node[node];
+      if (node < 0 || node >= (int32_t)joint_of_node.size()) continue;
+      const int32_t joint = joint_of_node[node];
       if (joint < 0) continue;
       const tg3_animation_sampler& s = anim.samplers[ch.sampler];
       const tg3_accessor& time_acc = model.accessors[s.input];
@@ -225,14 +225,14 @@ Skeletal::Skeletal(const char* path) {
     ozz::animation::offline::AnimationBuilder anim_builder;
     ozz::unique_ptr<ozz::animation::Animation> built = anim_builder(raw_anim);
     if (built) {
-      this->animations.push_back(std::move(built));
+      animations.push_back(std::move(built));
     } else {
       SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "animation %u rejected by ozz", a);
     }
   }
 
   // Textures
-  this->textures.assign(model.images_count, nullptr);
+  textures.assign(model.images_count, nullptr);
   for (uint32_t k = 0; k < model.images_count; ++k) {
     const tg3_image& im = model.images[k];
     if (im.buffer_view < 0) continue;
@@ -242,14 +242,14 @@ Skeletal::Skeletal(const char* path) {
     stbi_set_flip_vertically_on_load(false);
     unsigned char* px = stbi_load_from_memory(enc, (int)bv.byte_length, &w, &h, &c, 4);
     if (!px) { SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "stb failed on image %u", k); continue; }
-    this->textures[k] = new Texture(px, w, h, 4);
+    textures[k] = new Texture(px, w, h, 4);
     stbi_image_free(px);
   }
 
   // Skinned verticies
   std::vector<int32_t> ozz_of_gltf_joint(skin.joints_count, 0);
   for (uint32_t j = 0; j < skin.joints_count; ++j) {
-    int32_t o = this->joint_of_node[skin.joints[j]];
+    int32_t o = joint_of_node[skin.joints[j]];
     ozz_of_gltf_joint[j] = (o >= 0) ? o : 0;
   }
   std::vector<float>    verts;
@@ -340,11 +340,11 @@ Skeletal::Skeletal(const char* path) {
           .pbr_metallic_roughness.base_color_texture.index;
         if (ti >= 0) {
           int32_t src = model.textures[ti].source;
-          if (src >= 0 && src < (int32_t)this->textures.size())
-            tex = this->textures[src];
+          if (src >= 0 && src < (int32_t)textures.size())
+            tex = textures[src];
         }
       }
-      this->submeshes.push_back({ draw_offset,
+      submeshes.push_back({ draw_offset,
         (uint32_t)indices.size() - draw_offset,
         tex });
       vbase += (uint32_t)pos->count;
@@ -365,7 +365,7 @@ Skeletal::Skeletal(const char* path) {
   }
   if (skin.inverse_bind_matrices < 0)
     SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "skin has NO inverse bind matrices");
-  locals.resize(this->skeleton->num_soa_joints());
+  locals.resize(skeleton->num_soa_joints());
   models.resize(joint_count);
   bone_palette.assign(joint_count * 16, 0.0f);
   for (uint32_t j = 0; j < joint_count; ++j) {
@@ -374,20 +374,20 @@ Skeletal::Skeletal(const char* path) {
   }
 
   // GPU
-  this->array.enable();
-  this->vbo.enable();
-  this->vbo.set_data(verts.data(), verts.size() * sizeof(float));
-  this->ebo.enable();
-  this->ebo.set_data(indices.data(), indices.size() * sizeof(uint32_t));
-  this->array.add_pointer(0, 3, 19, 0);
-  this->array.add_pointer(1, 3, 19, 3);
-  this->array.add_pointer(2, 2, 19, 6);
-  this->array.add_pointer(3, 3, 19, 8);
-  this->array.add_pointer(4, 4, 19, 11);
-  this->array.add_pointer(5, 4, 19, 15);
-  this->model_uni = glGetUniformLocation(Terminal::Graphics::active_shader, "cam_model");
-  this->skinned_uni = glGetUniformLocation(Terminal::Graphics::active_shader, "u_skinned");
-  this->bone_uni = glGetUniformLocation(Terminal::Graphics::active_shader, "bones");
+  array.enable();
+  vbo.enable();
+  vbo.set_data(verts.data(), verts.size() * sizeof(float));
+  ebo.enable();
+  ebo.set_data(indices.data(), indices.size() * sizeof(uint32_t));
+  array.add_pointer(0, 3, 19, 0);
+  array.add_pointer(1, 3, 19, 3);
+  array.add_pointer(2, 2, 19, 6);
+  array.add_pointer(3, 3, 19, 8);
+  array.add_pointer(4, 4, 19, 11);
+  array.add_pointer(5, 4, 19, 15);
+  model_uni = glGetUniformLocation(Terminal::Graphics::active_shader, "cam_model");
+  skinned_uni = glGetUniformLocation(Terminal::Graphics::active_shader, "u_skinned");
+  bone_uni = glGetUniformLocation(Terminal::Graphics::active_shader, "bones");
   glBindVertexArray(0);
 
   {
@@ -401,7 +401,7 @@ Skeletal::Skeletal(const char* path) {
       glm::mat4 g(1.0f);
       for (int32_t cur = (int32_t)i; cur >= 0; cur = parent[cur])
         g = node_local(model.nodes[cur]) * g;
-      this->inverse_mesh = glm::inverse(g);
+      inverse_mesh = glm::inverse(g);
       break;
     }
   }
@@ -413,41 +413,41 @@ Skeletal::~Skeletal() { }
 
 // Functions
 void Skeletal::animation(unsigned index) {
-  if (index >= this->animations.size()) {
+  if (index >= animations.size()) {
     SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "Tried to play animation beyond scope");
     return;
   }
-  this->current_anim = index;
-  this->anim_time = 0.0f;
-  this->sampling_context.Resize(
-    this->animations[index]->num_tracks()
+  current_anim = index;
+  anim_time = 0.0f;
+  sampling_context.Resize(
+    animations[index]->num_tracks()
   );
 }
 void Skeletal::update() {
-  if (!this->skeleton || this->animations.empty()) return;
+  if (!skeleton || animations.empty()) return;
 
-  const ozz::animation::Animation* anim = this->animations[this->current_anim].get();
+  const ozz::animation::Animation* anim = animations[current_anim].get();
   const float dur = anim->duration();
 
-  this->anim_time += Engine::time.delta_time;
-  if (dur > 0.0f) this->anim_time = fmodf(this->anim_time, dur);
+  anim_time += Engine::time.delta_time;
+  if (dur > 0.0f) anim_time = fmodf(anim_time, dur);
 
   ozz::animation::SamplingJob sampling;
   sampling.animation = anim;
-  sampling.context = &this->sampling_context;
-  sampling.ratio = (dur > 0.0f) ? this->anim_time / dur : 0.0f;
-  sampling.output = ozz::make_span(this->locals);
+  sampling.context = &sampling_context;
+  sampling.ratio = (dur > 0.0f) ? anim_time / dur : 0.0f;
+  sampling.output = ozz::make_span(locals);
   if (!sampling.Run()) return;
 
   ozz::animation::LocalToModelJob ltm;
-  ltm.skeleton = this->skeleton.get();
-  ltm.input = ozz::make_span(this->locals);
-  ltm.output = ozz::make_span(this->models);
+  ltm.skeleton = skeleton.get();
+  ltm.input = ozz::make_span(locals);
+  ltm.output = ozz::make_span(models);
   if (!ltm.Run()) return;
 
-  for (size_t i = 0; i < this->models.size(); ++i) {
-    const ozz::math::Float4x4 skin_m = this->models[i] * this->inverse_bind[i];
-    float* dst = &this->bone_palette[i * 16];
+  for (size_t i = 0; i < models.size(); ++i) {
+    const ozz::math::Float4x4 skin_m = models[i] * inverse_bind[i];
+    float* dst = &bone_palette[i * 16];
     ozz::math::StorePtrU(skin_m.cols[0], dst + 0);
     ozz::math::StorePtrU(skin_m.cols[1], dst + 4);
     ozz::math::StorePtrU(skin_m.cols[2], dst + 8);
@@ -457,22 +457,22 @@ void Skeletal::update() {
 void Skeletal::draw() {
   glm::mat4 model(1.0f);
   
-  model = glm::translate(model, to_glm(this->position));
-  model = glm::rotate(model, this->rotation.x / RAD2DEG, glm::vec3(1,0,0));
-  model = glm::rotate(model, -this->rotation.y / RAD2DEG, glm::vec3(0,1,0));
-  model = glm::rotate(model, this->rotation.z / RAD2DEG, glm::vec3(0,0,1));
-  model = glm::scale(model, to_glm(this->scale));
+  model = glm::translate(model, to_glm(position));
+  model = glm::rotate(model, rotation.x / RAD2DEG, glm::vec3(1,0,0));
+  model = glm::rotate(model, -rotation.y / RAD2DEG, glm::vec3(0,1,0));
+  model = glm::rotate(model, rotation.z / RAD2DEG, glm::vec3(0,0,1));
+  model = glm::scale(model, to_glm(scale));
   
-  if (this->model_uni != (GLuint)-1)
-    glUniformMatrix4fv(this->model_uni, 1, GL_FALSE, glm::value_ptr(model));
-  if (this->skinned_uni != (GLuint)-1) glUniform1i(this->skinned_uni, 1);
-  if (this->bone_uni != (GLuint)-1 && !this->bone_palette.empty()) {
-    glUniformMatrix4fv(this->bone_uni, (GLsizei)(this->bone_palette.size() / 16),
-      GL_FALSE, this->bone_palette.data());
+  if (model_uni != (GLuint)-1)
+    glUniformMatrix4fv(model_uni, 1, GL_FALSE, glm::value_ptr(model));
+  if (skinned_uni != (GLuint)-1) glUniform1i(skinned_uni, 1);
+  if (bone_uni != (GLuint)-1 && !bone_palette.empty()) {
+    glUniformMatrix4fv(bone_uni, (GLsizei)(bone_palette.size() / 16),
+      GL_FALSE, bone_palette.data());
   }
 
-  this->array.enable();
-  for (const SubMesh& s : this->submeshes) {
+  array.enable();
+  for (const SubMesh& s : submeshes) {
     if (s.texture) s.texture->enable();
     glDrawElements(GL_TRIANGLES, s.count, GL_UNSIGNED_INT,
       (void*)(s.offset * sizeof(uint32_t)));

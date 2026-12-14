@@ -21,7 +21,7 @@ Vector2::Vector2(float x, float y) : x(x), y(y) { }
 Vector3::Vector3() : x(0), y(0), z(0) { }
 Vector3::Vector3(float x, float y, float z) : x(x), y(y), z(z) { }
 Vector3::Vector3(glm::vec3 value){
-  this->x = value.x; this->y = value.y; this->z = value.z;
+  x = value.x; y = value.y; z = value.z;
 }
 
 // Functions (Structures)

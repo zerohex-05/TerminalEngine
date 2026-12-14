@@ -14,22 +14,22 @@ using namespace Terminal::Graphics;
 
 // Constructors
 VertexArrayObject::VertexArrayObject() {
-  glGenVertexArrays(1, &this->id);
+  glGenVertexArrays(1, &id);
 }
 VertexArrayObject::~VertexArrayObject() {
-  glDeleteVertexArrays(1, &this->id);
+  glDeleteVertexArrays(1, &id);
 }
 VertexBufferObject::VertexBufferObject() {
-  glGenBuffers(1, &this->id);
+  glGenBuffers(1, &id);
 }
 VertexBufferObject::~VertexBufferObject() {
-  glDeleteBuffers(1, &this->id);
+  glDeleteBuffers(1, &id);
 }
 ElementBufferObject::ElementBufferObject() {
-  glGenBuffers(1, &this->id);
+  glGenBuffers(1, &id);
 }
 ElementBufferObject::~ElementBufferObject() {
-  glDeleteBuffers(1, &this->id);
+  glDeleteBuffers(1, &id);
 }
 
 // Functions
@@ -38,23 +38,23 @@ void VertexArrayObject::add_pointer(GLuint index, GLuint size, GLuint stride, GL
   glEnableVertexAttribArray(index);
 }
 void VertexArrayObject::enable() {
-  glBindVertexArray(this->id);
+  glBindVertexArray(id);
 }
 void VertexArrayObject::draw(unsigned points) {
-  this->enable();
+  enable();
   glDrawElements(GL_TRIANGLES, points, GL_UNSIGNED_INT, 0);
 }
 void VertexBufferObject::set_data(void* data, GLsizeiptr size) {
-  this->enable();
+  enable();
   glBufferData(GL_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 }
 void VertexBufferObject::enable() {
-  glBindBuffer(GL_ARRAY_BUFFER, this->id);
+  glBindBuffer(GL_ARRAY_BUFFER, id);
 }
 void ElementBufferObject::set_data(void* data, GLsizeiptr size) {
-  this->enable();
+  enable();
   glBufferData(GL_ELEMENT_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 }
 void ElementBufferObject::enable() {
-  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, this->id);
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, id);
 }

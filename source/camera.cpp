@@ -22,9 +22,9 @@ using namespace Terminal;
 
 // Constructors
 Camera::Camera() {
-  this->position = Vector3(0,0,0);
-  this->orientation = Vector3(0,0,0);
-  this->fov = 90;
+  position = Vector3(0,0,0);
+  orientation = Vector3(0,0,0);
+  fov = 90;
 }
 Camera::~Camera() { }
 
@@ -42,7 +42,7 @@ void Camera::enable() {
   glm::vec3 up = glm::normalize(glm::vec3(rot * glm::vec4(0,1,0,0)));
   glm::vec3 center = eye + fwd;
   glm::mat4 view = glm::lookAt(eye, center, up);
-  glm::mat4 proj = glm::perspective(glm::radians(this->fov),
+  glm::mat4 proj = glm::perspective(glm::radians(fov),
     (float)Engine::window_size.x / (float)Engine::window_size.y,
     0.1f, 100.0f
   );

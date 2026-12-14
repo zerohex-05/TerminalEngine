@@ -18,8 +18,8 @@ Engine::Engine(EngineStartupFlags flags) {
     // Init SDL3
     SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
 
-    this->window_size = Terminal::Vector2(flags.width, flags.height);
-    this->window = SDL_CreateWindow(
+    window_size = Terminal::Vector2(flags.width, flags.height);
+    window = SDL_CreateWindow(
         flags.window_title, 
         flags.width, flags.height, 
         SDL_WINDOW_OPENGL
@@ -31,12 +31,12 @@ Engine::Engine(EngineStartupFlags flags) {
     }
 
     // Init OpenGL
-    this->context = SDL_GL_CreateContext(this->window);
-    if (this->window == nullptr) {
+    context = SDL_GL_CreateContext(window);
+    if (window == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to create OpenGL Context %s\n", SDL_GetError());
         throw 1;
     }
-    SDL_GL_MakeCurrent(window, this->context);
+    SDL_GL_MakeCurrent(window, context);
     if (!SDL_GL_SetSwapInterval(-1)) // Adaptive
         SDL_GL_SetSwapInterval(1); // Standard
 
@@ -58,17 +58,17 @@ Engine::Engine(EngineStartupFlags flags) {
     glClearColor(0,0,0, 1);
     glViewport(0, 0, flags.width, flags.height);
 
-    this->active = true;
+    active = true;
 }
 Engine::~Engine() {
-    SDL_GL_DestroyContext(this->context);
-    SDL_DestroyWindow(this->window);
+    SDL_GL_DestroyContext(context);
+    SDL_DestroyWindow(window);
     SDL_Quit();
 }
 
 // Functions
 void Engine::start(std::function<void()> logic, std::function<void()> render) {
-    while (this->active) {
+    while (active) {
         // Clear screen
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -77,7 +77,7 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
         while (SDL_PollEvent(&event)) {
             switch (event.type) {
                 case SDL_EVENT_QUIT:
-                    this->active = false;
+                    active = false;
                     break;
                 default:
                     break;
@@ -85,7 +85,7 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
         }
 
         // Logic update
-        this->time.update();
+        time.update();
         logic();
 
         // Render update

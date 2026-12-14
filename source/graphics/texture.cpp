@@ -28,9 +28,9 @@ Texture::Texture(const char* path) {
     throw 1;
   }
 
-  glGenTextures(1, &this->id);
+  glGenTextures(1, &id);
   glActiveTexture(GL_TEXTURE0);
-  glBindTexture(GL_TEXTURE_2D, this->id);
+  glBindTexture(GL_TEXTURE_2D, id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -41,13 +41,13 @@ Texture::Texture(const char* path) {
   stbi_image_free(bytes);
   glBindTexture(GL_TEXTURE_2D, 0);
 
-  this->text_uni = glGetUniformLocation(active_shader, "tex0");
+  text_uni = glGetUniformLocation(active_shader, "tex0");
 }
 Texture::Texture(const uint8_t* pixels, int w, int h, int c) {
   GLenum fmt = (c == 4) ? GL_RGBA : GL_RGB;
 
-  glGenTextures(1, &this->id);
-  glBindTexture(GL_TEXTURE_2D, this->id);
+  glGenTextures(1, &id);
+  glBindTexture(GL_TEXTURE_2D, id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -57,14 +57,14 @@ Texture::Texture(const uint8_t* pixels, int w, int h, int c) {
   glGenerateMipmap(GL_TEXTURE_2D);
   glBindTexture(GL_TEXTURE_2D, 0);
 
-  this->text_uni = glGetUniformLocation(active_shader, "tex0");
+  text_uni = glGetUniformLocation(active_shader, "tex0");
 }
 Texture::~Texture() {
-  glDeleteTextures(1, &this->id);
+  glDeleteTextures(1, &id);
 }
 
 // Functions
 void Texture::enable() {
-  glBindTexture(GL_TEXTURE_2D, this->id);
-  glUniform1i(this->text_uni, 0);
+  glBindTexture(GL_TEXTURE_2D, id);
+  glUniform1i(text_uni, 0);
 }
