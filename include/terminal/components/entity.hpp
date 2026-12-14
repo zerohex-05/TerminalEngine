@@ -51,7 +51,7 @@ namespace Terminal::Components {
     // Functions
     /// Forcefully sets the animation playing (ONLY SKELETAL)
     /// - `name` -> Animation's name
-    void set_anim(std::string name);
+    void animation(std::string name);
     /// Updates the entity and all components
     virtual void update();
     /// Draws the entity and all components

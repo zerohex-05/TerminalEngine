@@ -26,7 +26,7 @@ Entity::~Entity() {
 }
 
 // Functions
-void Entity::set_anim(std::string name) {
+void Entity::animation(std::string name) {
   if (typeid(*this) != typeid(Entity)) return;
   if (skeletal == nullptr) return;
   unsigned index = 0;
