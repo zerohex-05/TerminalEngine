@@ -8,16 +8,13 @@
 
 // Header
 #include <terminal/graphics/skeletal.hpp>
+using namespace Terminal::Graphics;
 
 // Modules
 #include <terminal/engine.hpp>
 #include <terminal/assets.hpp>
 #include <terminal/graphics/shader.hpp>
-#include <terminal/graphics/gltf_common.hpp>
-
-// Namespace
-using namespace Terminal::Graphics;
-using namespace Terminal::Graphics::gltf;
+#include "gltf_common.hpp"
 
 // Libraries
 #include <cstdint>

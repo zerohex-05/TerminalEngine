@@ -9,7 +9,6 @@
 // Libraries
 #include <GL/gl.h>
 
-// Namespace
 namespace Terminal::Graphics {
   class Model {
   protected:

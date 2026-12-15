@@ -1,12 +1,10 @@
 // Header
 #include <terminal/assets.hpp>
+using namespace Terminal;
 
 // Libraries
 #include <fstream>
 #include <SDL3/SDL_log.h>
-
-// Namespace
-using namespace Terminal;
 
 // Functions
 std::string Terminal::load_file(const char* path) {

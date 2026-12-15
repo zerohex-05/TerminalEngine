@@ -3,14 +3,12 @@
 
 // Header
 #include <terminal/graphics/buffers.hpp>
+using namespace Terminal::Graphics;
 
 // Modules
 
 // Libraries
 #include <SDL3/SDL_log.h>
-
-// Namespace
-using namespace Terminal::Graphics;
 
 // Constructors
 VertexArrayObject::VertexArrayObject() {

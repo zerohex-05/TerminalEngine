@@ -15,7 +15,6 @@
 #include <ozz/base/memory/unique_ptr.h>
 #include <ozz/base/span.h>
 
-// Namespace
 namespace Terminal::Graphics {
   class Skeletal : public Model {
   private:

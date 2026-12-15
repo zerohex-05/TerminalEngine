@@ -1,7 +1,5 @@
 // Header
 #include <terminal/components/entity.hpp>
-
-// Namespace
 using namespace Terminal::Components;
 
 // Modules

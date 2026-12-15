@@ -7,6 +7,7 @@ sources = files(
   'source/engine.cpp',
   'source/time.cpp',
   'source/assets.cpp',
+  'source/input.cpp',
   'source/vectors.cpp',
   'source/camera.cpp',
   'source/graphics/shader.cpp',

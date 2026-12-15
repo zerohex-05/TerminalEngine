@@ -10,7 +10,6 @@
 #include <string>
 #include <vector>
 
-// Namespace
 namespace Terminal::Components {
   // Structures
   typedef struct SkeletalEntityOpts {

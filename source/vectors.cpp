@@ -3,8 +3,6 @@
 
 // Header
 #include <terminal/vectors.hpp>
-
-// Namespace
 using namespace Terminal;
 
 // Libraries

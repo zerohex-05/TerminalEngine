@@ -4,6 +4,7 @@
 // Modules
 #include "terminal/time.hpp"
 #include "vectors.hpp"
+#include "input.hpp"
 
 // Libraries
 #include <functional>

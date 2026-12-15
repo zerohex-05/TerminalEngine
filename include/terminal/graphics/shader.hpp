@@ -5,7 +5,6 @@
 #include <GL/gl.h>
 #include <vector>
 
-// Namespace
 namespace Terminal::Graphics {
   // Classes
   class Shader {

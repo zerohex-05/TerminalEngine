@@ -3,6 +3,7 @@
 
 // Header
 #include <terminal/graphics/shader.hpp>
+using namespace Terminal::Graphics;
 
 // Modules
 #include <terminal/assets.hpp>
@@ -10,9 +11,6 @@
 // Libraries
 #include <SDL3/SDL_log.h>
 #include <cstring>
-
-// Namespace
-using namespace Terminal::Graphics;
 
 // Constructors
 Shader::Shader(const char* name, const char* vert_file, const char* frag_file) {

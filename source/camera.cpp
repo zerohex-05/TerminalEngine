@@ -7,8 +7,6 @@
 
 // Header
 #include <terminal/camera.hpp>
-
-// Namespace
 using namespace Terminal;
 
 // Modules

@@ -4,7 +4,6 @@
 // Libraries
 #include <glm/glm.hpp>
 
-// Namespace
 namespace Terminal {
   // Structures
   typedef struct Vector2 {

@@ -3,6 +3,7 @@
 
 // Header
 #include <terminal/graphics/texture.hpp>
+using namespace Terminal::Graphics;
 
 // Modules
 #include <terminal/assets.hpp>
@@ -12,9 +13,6 @@
 #include <string>
 #include <SDL3/SDL_log.h>
 #include <stb/stb_image.h>
-
-// Namespace
-using namespace Terminal::Graphics;
 
 // Constructors
 Texture::Texture(const char* path) {

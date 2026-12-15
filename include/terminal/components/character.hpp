@@ -7,7 +7,6 @@
 
 // Libraries
 
-// Namespace
 namespace Terminal::Components {
     class Character : public Entity {
     protected:

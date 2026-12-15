@@ -1,12 +1,10 @@
 // Header
-#include "SDL3/SDL_timer.h"
 #include <terminal/time.hpp>
+using namespace Terminal;
 
 // Libraries
 #include <SDL3/SDL.h>
-
-// Namespace
-using namespace Terminal;
+#include <SDL3/SDL_timer.h>
 
 // Constructors
 Time::Time() {

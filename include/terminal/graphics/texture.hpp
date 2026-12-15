@@ -4,7 +4,6 @@
 // Libraries
 #include <GL/gl.h>
 
-// Namespace
 namespace Terminal::Graphics {
   class Texture {
   private:

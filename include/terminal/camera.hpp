@@ -4,7 +4,6 @@
 // Modules
 #include "vectors.hpp"
 
-// Namespace
 namespace Terminal {
   class Camera {
   public:

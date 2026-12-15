@@ -4,7 +4,6 @@
 // Libraries
 #include <cstdint>
 
-// Namespace
 namespace Terminal {
   class Time {
   private:
