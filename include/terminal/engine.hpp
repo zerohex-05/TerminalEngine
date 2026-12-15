@@ -22,7 +22,6 @@ private:    // Variables
     SDL_Window* window;
     SDL_GLContext context;
 
-
 public:
     // Variables
     /// Stores if the engine is currently runnind
@@ -31,6 +30,8 @@ public:
     static Terminal::Time time;
     /// Stores size of window
     static Terminal::Vector2 window_size;
+    /// Stores the Input controller
+    static Terminal::InputController input;
 
     // Constructors
     /// Creates a new engine

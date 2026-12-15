@@ -1,17 +1,19 @@
 // Header
-#include <SDL3/SDL_render.h>
-#include <SDL3/SDL_video.h>
 #include <terminal/engine.hpp>
 
 // Libraries
+#include <terminal/input.hpp>
 #include <glad/glad.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL_opengl.h>
+#include <SDL3/SDL_render.h>
+#include <SDL3/SDL_video.h>
 
 // Variables
 Terminal::Time Engine::time;
 Terminal::Vector2 Engine::window_size;
+Terminal::InputController Engine::input = Terminal::InputController(Terminal::Input::Layout::COLEMAK);
 
 // Constructors
 Engine::Engine(EngineStartupFlags flags) {
@@ -86,6 +88,7 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
 
         // Logic update
         time.update();
+        input.update();
         logic();
 
         // Render update
