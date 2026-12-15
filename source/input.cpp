@@ -1,3 +1,54 @@
 // Header
 #include <terminal/input.hpp>
 using namespace Terminal;
+
+// Libraries
+#include <SDL3/SDL_log.h>
+#include <SDL3/SDL_scancode.h>
+#include <SDL3/SDL_keyboard.h>
+
+// Constructors
+InputController::InputController(Input::Layout layout) : layout(layout) { 
+    // Setting up binds
+    binds["movement"] = Input::Action {
+        Input::ActionType::AXIS2D,
+        std::nullopt,
+        std::nullopt,
+        Vector2()
+    };
+    binds["look"] = Input::Action {
+        Input::ActionType::AXIS2D,
+        std::nullopt,
+        std::nullopt,
+        Vector2()
+    };
+    binds["sprint"] = Input::Action {
+        Input::ActionType::BUTTON,
+        false,
+        std::nullopt,
+        std::nullopt
+    };
+}
+InputController::~InputController() { }
+
+// Functions
+void InputController::handle_all(const bool* keys) {
+    if (binds["movement"].axis2d != std::nullopt) {
+        binds["movement"].axis2d->x = 0;
+        binds["movement"].axis2d->y = 0;
+        if (keys[SDL_SCANCODE_S]) binds["movement"].axis2d->y -= 1;
+        if (keys[SDL_SCANCODE_W]) binds["movement"].axis2d->y += 1;
+        if (keys[SDL_SCANCODE_A]) binds["movement"].axis2d->x -= 1;
+        if (keys[SDL_SCANCODE_D]) binds["movement"].axis2d->x += 1;
+    }
+}
+void InputController::update() { 
+    // Keyboard
+    int num_keys = 0;
+    const bool* keys = SDL_GetKeyboardState(&num_keys);
+
+    if (num_keys) handle_all(keys);
+
+    // Mouse
+
+}
