@@ -412,7 +412,7 @@ Skeletal::Skeletal(const char* path) {
 Skeletal::~Skeletal() { }
 
 // Functions
-void Skeletal::animation(unsigned index) {
+void Skeletal::set_animation(unsigned index) {
   if (index >= animations.size()) {
     SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "Tried to play animation beyond scope");
     return;

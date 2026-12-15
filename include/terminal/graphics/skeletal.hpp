@@ -44,7 +44,8 @@ namespace Terminal::Graphics {
 
     // Functions
     /// Selects an animation to play on the model
-    void animation(unsigned index);
+    /// - `index` - The anim index to play
+    void set_animation(unsigned index);
     /// Updates the skeletal mesh
     void update();
     /// Draws the model
