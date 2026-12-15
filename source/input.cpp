@@ -36,10 +36,16 @@ void InputController::handle_all(const bool* keys) {
     if (binds["movement"].axis2d != std::nullopt) {
         binds["movement"].axis2d->x = 0;
         binds["movement"].axis2d->y = 0;
-        if (keys[SDL_SCANCODE_S]) binds["movement"].axis2d->y -= 1;
+        if (layout == Input::Layout::QWERTY) if (keys[SDL_SCANCODE_S]) binds["movement"].axis2d->y -= 1;
+        else if (keys[SDL_SCANCODE_R]) binds["movement"].axis2d->y -= 1
         if (keys[SDL_SCANCODE_W]) binds["movement"].axis2d->y += 1;
         if (keys[SDL_SCANCODE_A]) binds["movement"].axis2d->x -= 1;
-        if (keys[SDL_SCANCODE_D]) binds["movement"].axis2d->x += 1;
+        if (layout == Input::Layout::QWERTY) if (keys[SDL_SCANCODE_D]) binds["movement"].axis2d->x += 1;
+        else if (keys[SDL_SCANCODE_S]) binds["movement"].axis2d->x += 1;
+    }
+    if (binds["sprint"].pressed != std::nullopt) {
+        if (keys[SDL_SCANCODE_SPACE]) binds["sprint"].pressed = true;
+        else binds["sprint"].pressed = false;
     }
 }
 void InputController::update() { 
