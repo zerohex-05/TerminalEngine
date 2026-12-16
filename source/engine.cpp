@@ -1,5 +1,4 @@
 // Header
-#include "SDL3/SDL_mouse.h"
 #include <terminal/engine.hpp>
 
 // Libraries
@@ -10,36 +9,37 @@
 #include <SDL3/SDL_opengl.h>
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_video.h>
+#include <SDL3/SDL_mouse.h>
 
 // Variables
-Terminal::Time Engine::time;
-Terminal::Vector2 Engine::window_size;
-Terminal::InputController Engine::input = Terminal::InputController(Terminal::Input::Layout::COLEMAK);
+terminal::Time Engine::time_;
+terminal::Vector2 Engine::window_size_;
+terminal::InputController Engine::input_ = terminal::InputController(terminal::input::Layout::COLEMAK);
 
 // Constructors
 Engine::Engine(EngineStartupFlags flags) {
     // Init SDL3
     SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO);
 
-    window_size = Terminal::Vector2(flags.width, flags.height);
-    window = SDL_CreateWindow(
+    window_size_ = terminal::Vector2(flags.width, flags.height);
+    window_ = SDL_CreateWindow(
         flags.window_title, 
         flags.width, flags.height, 
         SDL_WINDOW_OPENGL
     );
 
-    if (window == nullptr) {
+    if (window_ == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window %s\n", SDL_GetError());
         throw 1;
     }
 
     // Init OpenGL
-    context = SDL_GL_CreateContext(window);
-    if (window == nullptr) {
+    context_ = SDL_GL_CreateContext(window_);
+    if (window_ == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_GPU, "Failed to create OpenGL Context %s\n", SDL_GetError());
         throw 1;
     }
-    SDL_GL_MakeCurrent(window, context);
+    SDL_GL_MakeCurrent(window_, context_);
     if (!SDL_GL_SetSwapInterval(-1)) // Adaptive
         SDL_GL_SetSwapInterval(1); // Standard
 
@@ -61,17 +61,17 @@ Engine::Engine(EngineStartupFlags flags) {
     glClearColor(0,0,0, 1);
     glViewport(0, 0, flags.width, flags.height);
 
-    active = true;
+    active_ = true;
 }
 Engine::~Engine() {
-    SDL_GL_DestroyContext(context);
-    SDL_DestroyWindow(window);
+    SDL_GL_DestroyContext(context_);
+    SDL_DestroyWindow(window_);
     SDL_Quit();
 }
 
 // Functions
-void Engine::start(std::function<void()> logic, std::function<void()> render) {
-    while (active) {
+void Engine::Start(std::function<void()> logic, std::function<void()> render) {
+    while (active_) {
         // Clear screen
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -80,7 +80,7 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
         while (SDL_PollEvent(&event)) {
             switch (event.type) {
                 case SDL_EVENT_QUIT:
-                    active = false;
+                    active_ = false;
                     break;
                 case SDL_EVENT_MOUSE_BUTTON_DOWN:
                     if (event.button.button != SDL_BUTTON_LEFT) continue;
@@ -96,14 +96,14 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
         }
 
         // Logic update
-        time.update();
-        input.update();
+        time_.Update();
+        input_.Update();
         logic();
 
         // Render update
         render();
 
         // Swap buffers
-        SDL_GL_SwapWindow(window);
+        SDL_GL_SwapWindow(window_);
     }
 }

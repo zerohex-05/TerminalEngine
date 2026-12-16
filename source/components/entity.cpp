@@ -1,62 +1,60 @@
 // Header
 #include <terminal/components/entity.hpp>
-using namespace Terminal::Components;
-
-// Modules
-#include <terminal/graphics/model.hpp>
-#include <terminal/graphics/skeletal.hpp>
+using namespace terminal::components;
 
 // Libraries
+#include <terminal/graphics/model.hpp>
+#include <terminal/graphics/skeletal.hpp>
 #include <SDL3/SDL_log.h>
 
 // Constructors
 Entity::Entity() { }
 Entity::Entity(const char* path) {
-  model = new Graphics::Model(path);
+  model_ = new graphics::Model(path);
 }
 Entity::Entity(SkeletalEntityOpts opts) {
-  skeletal = new Graphics::Skeletal(opts.file_path.c_str());
-  skeletal->set_animation(opts.current_animation);
-  animation_names = opts.animation_names;
+  skeletal_ = new graphics::Skeletal(opts.file_path.c_str());
+  skeletal_->SetAnimation(opts.current_animation);
+  animation_names_ = opts.animation_names;
 }
 Entity::~Entity() {
-  if (model) delete model;
-  if (skeletal) delete skeletal;
+  if (model_) delete model_;
+  if (skeletal_) delete skeletal_;
 }
 
 // Functions
-void Entity::animate(std::string name) {
-  if (skeletal == nullptr) {
+void Entity::Animate(std::string name) {
+  if (skeletal_ == nullptr) {
     SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "No Skeleton to animate");
     return;
   }
   unsigned index = 0;
-  for (index = 0; index < animation_names.size(); index++) {
-    if (animation_names[index] == name) break;
+  for (index = 0; index < animation_names_.size(); index++) {
+    if (animation_names_[index] == name) break;
   }
-  skeletal->set_animation(index);
+  skeletal_->SetAnimation(index);
 }
-void Entity::animate(unsigned id) {
-  if (skeletal == nullptr) {
+void Entity::Animate(unsigned id) {
+  if (skeletal_ == nullptr) {
     SDL_LogError(SDL_LOG_CATEGORY_SYSTEM, "No Skeleton to animate");
     return;
   }
-  skeletal->set_animation(id);
+  skeletal_->SetAnimation(id);
 }
-void Entity::update() {
-  if (model) {
-    model->position = position;
-    model->rotation = rotation;
-    model->scale = scale;
+void Entity::Update() {
+  if (model_) {
+    model_->position_ = position_;
+    model_->rotation_ = rotation_;
+    model_->scale_ = scale_;
   }
-  if (skeletal) {
-    skeletal->position = position;
-    skeletal->rotation = rotation;
-    skeletal->scale = scale;
-    skeletal->update();
+  if (skeletal_) {
+    skeletal_->position_ = position_;
+    skeletal_->rotation_ = rotation_;
+    skeletal_->scale_ = scale_;
+    skeletal_->Update();
   }
 }
-void Entity::draw() {
-  if (model) model->draw();
-  if (skeletal) skeletal->draw();
+void Entity::Draw() {
+  if (model_) model_->Draw();
+  if (skeletal_) skeletal_->Draw();
 }

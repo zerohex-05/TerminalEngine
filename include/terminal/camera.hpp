@@ -1,27 +1,23 @@
-// Define once
 #pragma once
 
-// Modules
+// Libraries
 #include "vectors.hpp"
 
-namespace Terminal {
+namespace terminal {
   class Camera {
   public:
-    // Variables
     /// Camera's position
-    Vector3 position;
+    Vector3 position_;
     /// Camera's orientation
-    Vector3 orientation;
+    Vector3 orientation_;
     /// Camera's FOV
-    float fov;
+    float fov_;
     
-    // Constructors
     /// Creates a new camera
     Camera();
     ~Camera();
     
-    // Functions
     /// Sets the given camera as current
-    void enable();
+    void Enable();
   };
 }

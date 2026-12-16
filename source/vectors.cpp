@@ -3,7 +3,7 @@
 
 // Header
 #include <terminal/vectors.hpp>
-using namespace Terminal;
+using namespace terminal;
 
 // Libraries
 #include <math.h>
@@ -55,10 +55,10 @@ void Vector3::operator*=(float b){
 }
 
 // Functions
-float magnitude(Vector2 value){
+float Magnitude(Vector2 value){
   return sqrt(abs(value.x * 2) + abs(value.y * 2));
 }
-Vector2 normalize(Vector2 value){
+Vector2 Normalize(Vector2 value){
   float length = sqrt(value.x * value.x + value.y * value.y);
   if (length > 0) {
     float invLength = 1.0f / length;
@@ -67,16 +67,16 @@ Vector2 normalize(Vector2 value){
     return Vector2(0, 0);
   }
 }
-float magnitude(Vector3 value){
+float Magnitude(Vector3 value){
   return sqrt(abs(value.x * 2) + abs(value.y * 2) + abs(value.z * 2));
 }
-float distance(Vector3 a, Vector3 b){
+float Distance(Vector3 a, Vector3 b){
   float dx = b.x - a.x;
   float dy = b.y - a.y;
   float dz = b.z - a.z;
   return sqrt(dx*dx + dy*dy + dz*dz);
 }
-Vector3 clamp_magnitude(Vector3 value, float max){
+Vector3 ClampMagnitude(Vector3 value, float max){
   Vector3 result = Vector3(
     value.x,
     value.y,
@@ -93,7 +93,7 @@ Vector3 clamp_magnitude(Vector3 value, float max){
   
   return result;
 }
-Vector3 normalize(Vector3 value){
+Vector3 Normalize(Vector3 value){
   float length = sqrt(value.x * value.x + value.y * value.y + value.z * value.z);
   if (length > 0) {
     float invLength = 1.0f / length;
@@ -102,7 +102,7 @@ Vector3 normalize(Vector3 value){
     return Vector3(0, 0, 0);
   }
 }
-Vector3 look_at(Vector3 a, Vector3 b){
+Vector3 LookAt(Vector3 a, Vector3 b){
   Vector3 direction = b - a;
   
   // Calculate yaw (left/right rotation)
@@ -118,20 +118,20 @@ Vector3 look_at(Vector3 a, Vector3 b){
   
   return Vector3(pitch, yaw, roll);
 }
-Vector3 cross(Vector3 a, Vector3 b){
+Vector3 Cross(Vector3 a, Vector3 b){
   Vector3 result;
   result.x = a.y * b.z - a.z * b.y;
   result.y = a.z * b.x - a.x * b.z;
   result.z = a.x * b.y - a.y * b.x;
   return result;
 }
-Vector3 lerp(Vector3 a, Vector3 b, float t){
+Vector3 Lerp(Vector3 a, Vector3 b, float t){
   return Vector3(
     lerp(a.x, b.x, t),
     lerp(a.y, b.y, t),
     lerp(a.z, b.z, t)
   );
 }
-glm::vec3 Terminal::to_glm(Vector3 a) {
+glm::vec3 terminal::to_glm(Vector3 a) {
   return glm::vec3(a.x, a.y, a.z);
 }

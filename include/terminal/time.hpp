@@ -1,26 +1,21 @@
-// Define once
 #pragma once
 
 // Libraries
 #include <cstdint>
 
-namespace Terminal {
+namespace terminal {
   class Time {
   private:
-    // Variables
-    uint64_t prev_time;
+    uint64_t prev_time_;
 
   public:
-    // Variables
     /// Stores current Delta Time for program
-    float delta_time = 0.0f;
+    float delta_time_ = 0.0f;
 
-    // Constructors
     /// Creates a time handler
     Time();
 
-    // Functions
     /// Updates the time handler
-    void update();
+    void Update();
   };
 }

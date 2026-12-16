@@ -1,22 +1,19 @@
-// GLAD
 #include <glad/glad.h>
 
 // Header
 #include <terminal/graphics/texture.hpp>
-using namespace Terminal::Graphics;
-
-// Modules
-#include <terminal/assets.hpp>
-#include <terminal/graphics/shader.hpp>
+using namespace terminal::graphics;
 
 // Libraries
+#include <terminal/assets.hpp>
+#include <terminal/graphics/shader.hpp>
 #include <string>
 #include <SDL3/SDL_log.h>
 #include <stb/stb_image.h>
 
 // Constructors
 Texture::Texture(const char* path) {
-  std::string tex_src = Terminal::load_file(path);
+  std::string tex_src = terminal::LoadFile(path);
   int w,h,c;
 
   stbi_set_flip_vertically_on_load(true);
@@ -26,9 +23,9 @@ Texture::Texture(const char* path) {
     throw 1;
   }
 
-  glGenTextures(1, &id);
+  glGenTextures(1, &id_);
   glActiveTexture(GL_TEXTURE0);
-  glBindTexture(GL_TEXTURE_2D, id);
+  glBindTexture(GL_TEXTURE_2D, id_);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -41,13 +38,13 @@ Texture::Texture(const char* path) {
   stbi_image_free(bytes);
   glBindTexture(GL_TEXTURE_2D, 0);
 
-  text_uni = glGetUniformLocation(active_shader, "tex0");
+  text_uni_ = glGetUniformLocation(active_shader, "tex0");
 }
 Texture::Texture(const uint8_t* pixels, int w, int h, int c) {
   GLenum fmt = (c == 4) ? GL_RGBA : GL_RGB;
 
-  glGenTextures(1, &id);
-  glBindTexture(GL_TEXTURE_2D, id);
+  glGenTextures(1, &id_);
+  glBindTexture(GL_TEXTURE_2D, id_);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -57,14 +54,14 @@ Texture::Texture(const uint8_t* pixels, int w, int h, int c) {
   glGenerateMipmap(GL_TEXTURE_2D);
   glBindTexture(GL_TEXTURE_2D, 0);
 
-  text_uni = glGetUniformLocation(active_shader, "tex0");
+  text_uni_ = glGetUniformLocation(active_shader, "tex0");
 }
 Texture::~Texture() {
-  glDeleteTextures(1, &id);
+  glDeleteTextures(1, &id_);
 }
 
 // Functions
-void Texture::enable() {
-  glBindTexture(GL_TEXTURE_2D, id);
-  glUniform1i(text_uni, 0);
+void Texture::Enable() {
+  glBindTexture(GL_TEXTURE_2D, id_);
+  glUniform1i(text_uni_, 0);
 }

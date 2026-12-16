@@ -1,13 +1,13 @@
 // Header
 #include <terminal/assets.hpp>
-using namespace Terminal;
+using namespace terminal;
 
 // Libraries
 #include <fstream>
 #include <SDL3/SDL_log.h>
 
 // Functions
-std::string Terminal::load_file(const char* path) {
+std::string terminal::LoadFile(const char* path) {
   std::ifstream in(path, std::ios::binary);
   if (in) {
     std::string content;

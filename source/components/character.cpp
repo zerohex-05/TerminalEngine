@@ -1,23 +1,21 @@
 // Header
 #include <terminal/components/character.hpp>
-using namespace Terminal::Components;
+using namespace terminal::components;
 
 // Libraries
 #include <terminal/engine.hpp>
 #include <terminal/components/entity.hpp>
 
 // Constructors
-Character::Character(SkeletalEntityOpts opts) : Entity(opts) {
-    
-}
+Character::Character(SkeletalEntityOpts opts) : Entity(opts) { }
 Character::~Character() { }
 
 // Functions
-void Character::update() {
+void Character::Update() {
     // Move and Slide
-    position += velocity * Engine::time.delta_time;
-    Entity::update();
+    position_ += velocity_ * Engine::time_.delta_time_;
+    Entity::Update();
 }
-void Character::draw() {
-    Entity::draw();
+void Character::Draw() {
+    Entity::Draw();
 }

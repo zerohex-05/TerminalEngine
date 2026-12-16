@@ -1,12 +1,9 @@
-// Define once
 #pragma once
 
-// Modules
+// Libraries
 #include "terminal/time.hpp"
 #include "vectors.hpp"
 #include "input.hpp"
-
-// Libraries
 #include <functional>
 #include <SDL3/SDL.h>
 
@@ -18,31 +15,28 @@ typedef struct EngineStartupFlags {
 
 // Classes
 class Engine {
-private:    // Variables
-    SDL_Window* window;
-    SDL_GLContext context;
+private:
+    SDL_Window* window_;
+    SDL_GLContext context_;
 
 public:
-    // Variables
     /// Stores if the engine is currently runnind
-    bool active;
+    bool active_;
     /// Stores all info relating to time
-    static Terminal::Time time;
+    static terminal::Time time_;
     /// Stores size of window
-    static Terminal::Vector2 window_size;
+    static terminal::Vector2 window_size_;
     /// Stores the Input controller
-    static Terminal::InputController input;
+    static terminal::InputController input_;
 
-    // Constructors
     /// Creates a new engine
     /// - `flags` -> All startup flags needed (ex: window title)
     Engine(EngineStartupFlags flags);
     /// Automatic deconstructor
     ~Engine();
 
-    // Functions
     /// Starts the engine loop
     /// - `logic` -> Lamdba function, logic code
     /// - `render` -> Lambda function, render code
-    void start(std::function<void()> logic, std::function<void()> render);
+    void Start(std::function<void()> logic, std::function<void()> render);
 };

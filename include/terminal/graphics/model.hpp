@@ -1,40 +1,34 @@
-// Define once
 #pragma once
 
-// Modules
+// Libraries
 #include "texture.hpp"
 #include "buffers.hpp"
 #include "../vectors.hpp"
-
-// Libraries
 #include <GL/gl.h>
 
-namespace Terminal::Graphics {
+namespace terminal::graphics {
   class Model {
   protected:
     Model() = default;
     
-    // Types
     struct SubMesh { uint32_t offset, count; Texture* texture; };
+
+    VertexArrayObject array_;
+    VertexBufferObject vbo_;
+    ElementBufferObject ebo_;
     
-    // Variables
-    VertexArrayObject array;
-    VertexBufferObject vbo;
-    ElementBufferObject ebo;
-    
-    std::vector<SubMesh> submeshes;
-    std::vector<Texture*> textures;
-    GLuint model_uni;
-    GLuint skinned_uni;
+    std::vector<SubMesh> sub_meshes_;
+    std::vector<Texture*> textures_;
+    GLuint model_uni_;
+    GLuint skinned_uni_;
 
   public:
-    // Variables
     /// Position of model
-    Vector3 position = Vector3();
+    Vector3 position_ = Vector3();
     /// Rotation of model
-    Vector3 rotation = Vector3();
+    Vector3 rotation_ = Vector3();
     /// Scale of model
-    Vector3 scale = Vector3(1,1,1);
+    Vector3 scale_ = Vector3(1,1,1);
 
     // Constructors
     /// Creates a new Model
@@ -43,6 +37,6 @@ namespace Terminal::Graphics {
 
     // Functions
     /// Draws models
-    virtual void draw();
+    virtual void Draw();
   };
 }

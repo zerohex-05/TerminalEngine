@@ -1,27 +1,24 @@
-// Define once
 #pragma once
 
-// Modules
+// Libraries
 #include "../vectors.hpp"
 #include "entity.hpp"
 
-// Libraries
-
-namespace Terminal::Components {
+namespace terminal::components {
     class Character : public Entity {
-    protected:
-        // Variables
-
     public:
-        // Variables
-        Vector3 velocity;
+        /// Stores velocity in Vec3
+        Vector3 velocity_;
 
-        // Constructors
+        /// Creates a new character
+        /// - `opts` -> Options (skeletal) to set
         Character(SkeletalEntityOpts opts);
         ~Character();
 
         // Functions
-        void update() override;
-        void draw() override;
+        /// Updates the character
+        void Update() override;
+        /// Draws the character
+        void Draw() override;
     };
 }

@@ -3,20 +3,17 @@
   This source file is a black box - it just works! 
 */
 
-// GLAD
 #include <glad/glad.h>
 
 // Header
 #include <terminal/graphics/model.hpp>
-using namespace Terminal::Graphics;
+using namespace terminal::graphics;
 
-// Modules
+// Libraries
 #include <terminal/assets.hpp>
 #include <terminal/graphics/buffers.hpp>
 #include <terminal/graphics/shader.hpp>
 #include "gltf_common.hpp"
-
-// Libraries
 #include <SDL3/SDL_log.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/type_ptr.hpp>
@@ -31,7 +28,7 @@ using namespace Terminal::Graphics;
 
 // Constructors
 Model::Model(const char* path) {
-  std::string file = Terminal::load_file(path);
+  std::string file = terminal::LoadFile(path);
   
   tg3_parse_options opts;
   tg3_error_stack errors;
@@ -59,7 +56,7 @@ Model::Model(const char* path) {
     return;
   }
 
-  textures.assign(model.images_count, nullptr);
+  textures_.assign(model.images_count, nullptr);
   for (uint32_t k = 0; k < model.images_count; ++k) {
     const tg3_image& im = model.images[k];
     if (im.buffer_view < 0) continue;
@@ -76,7 +73,7 @@ Model::Model(const char* path) {
       );
       continue;
     }
-    textures[k] = new Texture(px, w, h, 4);
+    textures_[k] = new Texture(px, w, h, 4);
     stbi_image_free(px);
   }
   
@@ -141,12 +138,12 @@ Model::Model(const char* path) {
           .pbr_metallic_roughness.base_color_texture.index;
         if (ti >= 0) {
           int32_t src = model.textures[ti].source;
-          if (src >= 0 && src < (int32_t)textures.size())
-            texture = textures[src];
+          if (src >= 0 && src < (int32_t)textures_.size())
+            texture = textures_[src];
         }
       }
 
-      submeshes.push_back({
+      sub_meshes_.push_back({
         draw_offset,
         (uint32_t)indicies.size() - draw_offset,
         texture
@@ -156,46 +153,46 @@ Model::Model(const char* path) {
     }
   }
 
-  array.enable();
-  vbo.enable();
-  vbo.set_data(verts.data(), verts.size() * sizeof(float));
-  ebo.enable();
-  ebo.set_data(indicies.data(), indicies.size() * sizeof(uint32_t));
+  array_.Enable();
+  vbo_.Enable();
+  vbo_.SetData(verts.data(), verts.size() * sizeof(float));
+  ebo_.Enable();
+  ebo_.SetData(indicies.data(), indicies.size() * sizeof(uint32_t));
 
-  array.add_pointer(0, 3, 11, 0);
-  array.add_pointer(1, 3, 11, 3);
-  array.add_pointer(2, 2, 11, 6);
-  array.add_pointer(3, 3, 11, 8);
+  array_.AddPointer(0, 3, 11, 0);
+  array_.AddPointer(1, 3, 11, 3);
+  array_.AddPointer(2, 2, 11, 6);
+  array_.AddPointer(3, 3, 11, 8);
 
   glBindVertexArray(0);
 
   tg3_model_free(&model);
   tg3_error_stack_free(&errors);
 
-  model_uni = glGetUniformLocation(active_shader, "cam_model");
-  skinned_uni = glGetUniformLocation(active_shader, "u_skinned");
+  model_uni_ = glGetUniformLocation(active_shader, "cam_model");
+  skinned_uni_ = glGetUniformLocation(active_shader, "u_skinned");
 }
 Model::~Model() {
-  for (Texture* t : textures) delete t;
+  for (Texture* t : textures_) delete t;
 }
 
 // Functions
-void Model::draw() {
+void Model::Draw() {
   glm::mat4 model(1.0f);
-  model = glm::translate(model, to_glm(position));
-  model = glm::rotate(model, rotation.x / RAD2DEG, glm::vec3(1,0,0));
-  model = glm::rotate(model, -rotation.y / RAD2DEG, glm::vec3(0,1,0));
-  model = glm::rotate(model, rotation.z / RAD2DEG, glm::vec3(0,0,1));
-  model = glm::scale(model, to_glm(scale));
+  model = glm::translate(model, to_glm(position_));
+  model = glm::rotate(model, rotation_.x / RAD2DEG, glm::vec3(1,0,0));
+  model = glm::rotate(model, -rotation_.y / RAD2DEG, glm::vec3(0,1,0));
+  model = glm::rotate(model, rotation_.z / RAD2DEG, glm::vec3(0,0,1));
+  model = glm::scale(model, to_glm(scale_));
   
-  if (model_uni != (GLuint)-1)
-    glUniformMatrix4fv(model_uni, 1, GL_FALSE, glm::value_ptr(model));
-  if (skinned_uni != (GLuint)-1)
-    glUniform1i(skinned_uni, 0);
+  if (model_uni_ != (GLuint)-1)
+    glUniformMatrix4fv(model_uni_, 1, GL_FALSE, glm::value_ptr(model));
+  if (skinned_uni_ != (GLuint)-1)
+    glUniform1i(skinned_uni_, 0);
 
-  array.enable();
-  for (const SubMesh& s : submeshes) {
-    if (s.texture) s.texture->enable();
+  array_.Enable();
+  for (const SubMesh& s : sub_meshes_) {
+    if (s.texture) s.texture->Enable();
     glDrawElements(GL_TRIANGLES, s.count, GL_UNSIGNED_INT, (void*)(s.offset * sizeof(uint32_t)));
   }
 }

@@ -1,4 +1,3 @@
-// Define once
 #pragma once
 
 // Libraries
@@ -9,8 +8,8 @@
 #include <unordered_map>
 #include <SDL3/SDL_events.h>
 
-namespace Terminal {
-    namespace Input {
+namespace terminal {
+    namespace input {
         enum Layout { QWERTY, COLEMAK };    // Used for development ease
         enum ActionType { BUTTON, AXIS, AXIS2D };
 
@@ -25,24 +24,20 @@ namespace Terminal {
 
     class InputController {
     private:
-        // Variables
-        Input::Layout layout;
+        input::Layout layout_;
 
-        // Functions
         void handle_all(const bool* keys);
 
     public:
         // Variables
-        std::unordered_map<std::string, Input::Action> binds;
+        std::unordered_map<std::string, input::Action> binds_;
 
-        // Constructors
         /// Creates a new input handler
         /// - `layout` -> Specifies the layout to use
-        InputController(Input::Layout layout);
+        InputController(input::Layout layout);
         ~InputController();
 
-        // Functions
         /// Reads new inputs
-        void update();
+        void Update();
     };
 }

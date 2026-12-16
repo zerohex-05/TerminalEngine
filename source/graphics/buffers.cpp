@@ -1,58 +1,51 @@
-// GLAD
 #include <glad/glad.h>
 
 // Header
 #include <terminal/graphics/buffers.hpp>
-using namespace Terminal::Graphics;
-
-// Modules
+using namespace terminal::graphics;
 
 // Libraries
 #include <SDL3/SDL_log.h>
 
 // Constructors
 VertexArrayObject::VertexArrayObject() {
-  glGenVertexArrays(1, &id);
+  glGenVertexArrays(1, &id_);
 }
 VertexArrayObject::~VertexArrayObject() {
-  glDeleteVertexArrays(1, &id);
+  glDeleteVertexArrays(1, &id_);
 }
 VertexBufferObject::VertexBufferObject() {
-  glGenBuffers(1, &id);
+  glGenBuffers(1, &id_);
 }
 VertexBufferObject::~VertexBufferObject() {
-  glDeleteBuffers(1, &id);
+  glDeleteBuffers(1, &id_);
 }
 ElementBufferObject::ElementBufferObject() {
-  glGenBuffers(1, &id);
+  glGenBuffers(1, &id_);
 }
 ElementBufferObject::~ElementBufferObject() {
-  glDeleteBuffers(1, &id);
+  glDeleteBuffers(1, &id_);
 }
 
 // Functions
-void VertexArrayObject::add_pointer(GLuint index, GLuint size, GLuint stride, GLuint offset) {
-  glVertexAttribPointer(index, size, GL_FLOAT, GL_FALSE, stride * sizeof(float), (void*)(offset * sizeof(float)));
+void VertexArrayObject::AddPointer(GLuint index, GLuint size, GLuint strid_e, GLuint offset) {
+  glVertexAttribPointer(index, size, GL_FLOAT, GL_FALSE, strid_e * sizeof(float), (void*)(offset * sizeof(float)));
   glEnableVertexAttribArray(index);
 }
-void VertexArrayObject::enable() {
-  glBindVertexArray(id);
+void VertexArrayObject::Enable() {
+  glBindVertexArray(id_);
 }
-void VertexArrayObject::draw(unsigned points) {
-  enable();
-  glDrawElements(GL_TRIANGLES, points, GL_UNSIGNED_INT, 0);
-}
-void VertexBufferObject::set_data(void* data, GLsizeiptr size) {
-  enable();
+void VertexBufferObject::SetData(void* data, GLsizeiptr size) {
+  Enable();
   glBufferData(GL_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 }
-void VertexBufferObject::enable() {
-  glBindBuffer(GL_ARRAY_BUFFER, id);
+void VertexBufferObject::Enable() {
+  glBindBuffer(GL_ARRAY_BUFFER, id_);
 }
-void ElementBufferObject::set_data(void* data, GLsizeiptr size) {
-  enable();
+void ElementBufferObject::SetData(void* data, GLsizeiptr size) {
+  Enable();
   glBufferData(GL_ELEMENT_ARRAY_BUFFER, size, data, GL_STATIC_DRAW);
 }
-void ElementBufferObject::enable() {
-  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, id);
+void ElementBufferObject::Enable() {
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, id_);
 }

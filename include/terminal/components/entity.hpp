@@ -1,42 +1,34 @@
-// Define once
 #pragma once
 
-// Modules
+// Libraries
 #include "../vectors.hpp"
 #include "../graphics/model.hpp"
 #include "../graphics/skeletal.hpp"
-
-// Libraries
 #include <string>
 #include <vector>
 
-namespace Terminal::Components {
-  // Structures
+namespace terminal::components {
   typedef struct SkeletalEntityOpts {
     std::string file_path;
     unsigned current_animation;
     std::vector<std::string> animation_names;
   } SkeletalEntityOpts;
 
-  // Classes
   class Entity {
   protected:
-    // Variables
-    Graphics::Model* model = nullptr;
-    Graphics::Skeletal* skeletal = nullptr;
+    graphics::Model* model_ = nullptr;
+    graphics::Skeletal* skeletal_ = nullptr;
 
-    std::vector<std::string> animation_names;
+    std::vector<std::string> animation_names_;
     
   public:
-    // Variables
     /// Holds the position of the entity
-    Vector3 position = Vector3();
+    Vector3 position_ = Vector3();
     /// Holds the rotation of the entity
-    Vector3 rotation = Vector3();
+    Vector3 rotation_ = Vector3();
     /// Holds the scale of the entity
-    Vector3 scale = Vector3(1,1,1);
+    Vector3 scale_ = Vector3(1,1,1);
 
-    // Constructors
     /// Creates a new blank entity
     Entity();
     /// Creates a new entity with a Model (no anims)
@@ -47,16 +39,15 @@ namespace Terminal::Components {
     Entity(SkeletalEntityOpts opts);
     ~Entity();
 
-    // Functions
     /// Switches the playing animation
     /// - `name` -> Animation's name
-    void animate(std::string name);
+    void Animate(std::string name);
     /// Switches the playing animation
     /// - `id` -> Animation's index
-    void animate(unsigned id);
+    void Animate(unsigned id);
     /// Updates the entity and all components
-    virtual void update();
+    virtual void Update();
     /// Draws the entity and all components
-    virtual void draw();
+    virtual void Draw();
   };
 }

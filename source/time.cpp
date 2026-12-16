@@ -1,6 +1,6 @@
 // Header
 #include <terminal/time.hpp>
-using namespace Terminal;
+using namespace terminal;
 
 // Libraries
 #include <SDL3/SDL.h>
@@ -8,16 +8,16 @@ using namespace Terminal;
 
 // Constructors
 Time::Time() {
-  prev_time = SDL_GetPerformanceCounter();
-  update();
+  prev_time_ = SDL_GetPerformanceCounter();
+  Update();
 }
 
 // Functions
-void Time::update() {
+void Time::Update() {
   const uint64_t now = SDL_GetPerformanceCounter();
-  delta_time = static_cast<float>(
-      static_cast<double>(now - prev_time) /
+  delta_time_ = static_cast<float>(
+      static_cast<double>(now - prev_time_) /
       static_cast<double>(SDL_GetPerformanceFrequency())
   );
-  prev_time = now;
+  prev_time_ = now;
 }

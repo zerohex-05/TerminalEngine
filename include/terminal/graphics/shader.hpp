@@ -1,19 +1,16 @@
-// Define once
 #pragma once
 
 // Libraries
 #include <GL/gl.h>
 #include <vector>
 
-namespace Terminal::Graphics {
+namespace terminal::graphics {
   // Classes
   class Shader {
   public:
-    // Variables
-    GLuint id;
-    const char* name;
+    GLuint id_;
+    const char* name_;
 
-    // Constructors
     /// Creates a new Shader Program
     /// - `name` -> Name for the shader (ex: triangle)
     /// - `vert_file` -> File path for the Vertex Shader
@@ -21,19 +18,16 @@ namespace Terminal::Graphics {
     Shader(const char* name, const char* vert_file, const char* frag_file);
     ~Shader();
 
-    // Functions
     /// Makes this shader program current
-    void enable();
+    void Enable();
   };
 
-  // Variables
   /// All shaders that are active
   inline std::vector<Shader*> all_shaders;
   /// GL ID of the active shader
   inline unsigned active_shader;
 
-  // Functions
   /// Enables a shader based on it's name
   /// - `name` -> Name of the shader to enable
-  void enable_shader(const char* name);
+  void EnableShader(const char* name);
 }
