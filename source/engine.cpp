@@ -31,6 +31,8 @@ Engine::Engine(EngineStartupFlags flags) {
     if (window_ == nullptr) {
         SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Could not create window %s\n", SDL_GetError());
         throw 1;
+    } else {
+        SDL_SetWindowRelativeMouseMode(window_, true);
     }
 
     // Init OpenGL
@@ -84,11 +86,11 @@ void Engine::Start(std::function<void()> logic, std::function<void()> render) {
                     break;
                 case SDL_EVENT_MOUSE_BUTTON_DOWN:
                     if (event.button.button != SDL_BUTTON_LEFT) continue;
-                    SDL_CaptureMouse(true);
+                    SDL_SetWindowRelativeMouseMode(window_, true);
                     break;
                 case SDL_EVENT_KEY_DOWN:
                     if (event.key.key != SDLK_ESCAPE) continue;
-                    SDL_CaptureMouse(false);
+                    SDL_SetWindowRelativeMouseMode(window_, false);
                     break;
                 default:
                     break;
