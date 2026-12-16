@@ -2,11 +2,12 @@
 #pragma once
 
 // Libraries
+#include "vectors.hpp"
 #include <string>
 #include <vector>
 #include <optional>
 #include <unordered_map>
-#include "vectors.hpp"
+#include <SDL3/SDL_events.h>
 
 namespace Terminal {
     namespace Input {
