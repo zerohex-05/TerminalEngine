@@ -1,4 +1,5 @@
 // Header
+#include "SDL3/SDL_mouse.h"
 #include <terminal/engine.hpp>
 
 // Libraries
@@ -80,6 +81,14 @@ void Engine::start(std::function<void()> logic, std::function<void()> render) {
             switch (event.type) {
                 case SDL_EVENT_QUIT:
                     active = false;
+                    break;
+                case SDL_EVENT_MOUSE_BUTTON_DOWN:
+                    if (event.button.button != SDL_BUTTON_LEFT) continue;
+                    SDL_CaptureMouse(true);
+                    break;
+                case SDL_EVENT_KEY_DOWN:
+                    if (event.key.key != SDLK_ESCAPE) continue;
+                    SDL_CaptureMouse(false);
                     break;
                 default:
                     break;
