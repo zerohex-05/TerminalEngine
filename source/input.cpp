@@ -72,15 +72,4 @@ void InputController::update() {
             binds["interact"].pressed = buttons & SDL_BUTTON_LMASK;
         }
     }
-
-    static float time_elap = 0.0f;
-    time_elap += Engine::time.delta_time;
-    if (time_elap > 0.5f) {
-        time_elap = 0.0f;
-        SDL_Log("Mouse x%f y%f. Interact (%i)", 
-            binds["look"].axis2d->x, 
-            binds["look"].axis2d->y,
-            (int)*binds["interact"].pressed
-        );
-    }
 }
