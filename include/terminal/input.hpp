@@ -3,7 +3,6 @@
 // Libraries
 #include "vectors.hpp"
 #include <string>
-#include <vector>
 #include <optional>
 #include <unordered_map>
 #include <SDL3/SDL_events.h>

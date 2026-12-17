@@ -11,6 +11,8 @@ namespace terminal::components {
         Vector3 velocity_;
 
         /// Creates a new character
+        Character();
+        /// Creates a new character
         /// - `opts` -> Options (skeletal) to set
         Character(SkeletalEntityOpts opts);
         ~Character();

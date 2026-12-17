@@ -7,6 +7,7 @@ using namespace terminal::components;
 #include <terminal/components/entity.hpp>
 
 // Constructors
+Character::Character() { }
 Character::Character(SkeletalEntityOpts opts) : Entity(opts) { }
 Character::~Character() { }
 
