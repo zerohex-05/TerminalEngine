@@ -13,25 +13,21 @@ using namespace terminal;
 InputController::InputController(input::Layout layout) : layout_(layout) { 
     // Setting up binds
     binds_["movement"] = input::Action {
-        input::ActionType::AXIS2D,
         std::nullopt,
         std::nullopt,
         Vector2()
     };
     binds_["look"] = input::Action {
-        input::ActionType::AXIS2D,
         std::nullopt,
         std::nullopt,
         Vector2()
     };
     binds_["sprint"] = input::Action {
-        input::ActionType::BUTTON,
         false,
         std::nullopt,
         std::nullopt
     };
     binds_["interact"] = input::Action {
-        input::ActionType::BUTTON,
         false,
         std::nullopt,
         std::nullopt

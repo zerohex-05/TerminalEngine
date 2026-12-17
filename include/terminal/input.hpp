@@ -10,11 +10,8 @@
 namespace terminal {
     namespace input {
         enum Layout { QWERTY, COLEMAK };    // Used for development ease
-        enum ActionType { BUTTON, AXIS, AXIS2D };
 
         struct Action {
-            ActionType type;
-
             std::optional<bool> pressed;
             std::optional<float> axis;
             std::optional<Vector2> axis2d;

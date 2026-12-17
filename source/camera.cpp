@@ -31,8 +31,6 @@ void Camera::Enable() {
     glm::radians(orientation_.y), glm::vec3(0,1,0)),
     glm::radians(pitch), glm::vec3(1,0,0)
   );
-  rot = glm::rotate(rot, glm::radians(orientation_.y), glm::vec3(0,1,0));
-  rot = glm::rotate(rot, glm::radians(orientation_.x), glm::vec3(1,0,0));
   glm::vec3 fwd = glm::normalize(glm::vec3(rot * glm::vec4(0,0,-1,0)));
   glm::vec3 up = glm::normalize(glm::vec3(rot * glm::vec4(0,1,0,0)));
   glm::vec3 center = eye + fwd;
