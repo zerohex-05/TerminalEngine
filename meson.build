@@ -17,6 +17,7 @@ sources = files(
   'source/graphics/skeletal.cpp',
   'source/components/entity.cpp',
   'source/components/character.cpp',
+  'source/components/scene.cpp',
 )
 
 sdl3_dep = dependency('sdl3')
