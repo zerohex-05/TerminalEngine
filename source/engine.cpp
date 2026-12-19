@@ -14,7 +14,7 @@
 // Variables
 terminal::Time Engine::time_;
 terminal::Vector2 Engine::window_size_;
-terminal::InputController Engine::input_ = terminal::InputController(terminal::input::Layout::COLEMAK);
+terminal::InputController Engine::input_ = terminal::InputController(terminal::input::Layout::QWERTY);
 
 // Constructors
 Engine::Engine(EngineStartupFlags flags) {
