@@ -6,7 +6,9 @@
 using namespace terminal;
 
 // Libraries
+#include <numbers>
 #include <math.h>
+#include <cmath>
 
 // Functions
 float t_lerp(float a, float b, float t) {
@@ -131,6 +133,14 @@ Vector3 terminal::Lerp(Vector3 a, Vector3 b, float t){
     lerp(a.y, b.y, t),
     lerp(a.z, b.z, t)
   );
+}
+Transform terminal::GetTransform(Vector3 orientation) {
+  const float yaw_rad = orientation.y * std::numbers::pi / 180.0f;
+  Vector3 forward = terminal::Vector3(-std::sin(yaw_rad), 0.0f, -std::cos(yaw_rad)); 
+  return Transform {
+    forward,
+    terminal::Normalize(terminal::Cross(forward, terminal::Vector3(0, 1, 0)))
+  };
 }
 glm::vec3 terminal::to_glm(Vector3 a) {
   return glm::vec3(a.x, a.y, a.z);

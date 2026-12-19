@@ -38,6 +38,11 @@ namespace terminal {
     void operator*=(float b);
   } Vector3;
 
+  typedef struct Transform {
+    Vector3 forward;
+    Vector3 right;
+  } Transform;
+
   /// Gets the magnitude of a Vec2
   float Magnitude(Vector2 value);
   /// Normalizes a Vec2
@@ -56,6 +61,8 @@ namespace terminal {
   Vector3 Cross(Vector3 a, Vector3 b);
   /// Performs LERP for a Vector3
   Vector3 Lerp(Vector3 a, Vector3 b, float t);
+  /// Gets a Transform from an Orientation
+  Transform GetTransform(Vector3 orientation);
   /// Converts a Terminal Vec3 to a GLM Vec3
   glm::vec3 to_glm(Vector3 a);
 }
