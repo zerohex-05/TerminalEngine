@@ -1,8 +1,3 @@
-/*
-    --- ATTENTION ---
-  This source file is a black box - it just works! 
-*/
-
 #include <glad/glad.h>
 
 // Header
