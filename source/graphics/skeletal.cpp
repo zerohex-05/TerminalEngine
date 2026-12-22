@@ -114,6 +114,12 @@ static glm::mat4 node_local(const tg3_node& n) {
 
 // Constructors
 Skeletal::Skeletal(const char* path) {
+  /*
+    This reads a gltf/glb file, then
+    parses it with TG3 then hands it
+    off to ozz animation.
+  */
+  
   std::string file = terminal::LoadFile(path);
 
   tg3_parse_options opts; tg3_parse_options_init(&opts);
