@@ -23,6 +23,13 @@ Vector3::Vector3(float x, float y, float z) : x(x), y(y), z(z) { }
 Vector3::Vector3(glm::vec3 value){
   x = value.x; y = value.y; z = value.z;
 }
+Transform::Transform() {
+  position = Vector3();
+  rotation = Vector3();
+  scale = Vector3(1,1,1);
+  forward = Vector3();
+  right = Vector3();
+}
 
 // Functions (Structures)
 Vector2 Vector2::operator+(Vector2 b){
@@ -134,13 +141,10 @@ Vector3 terminal::Lerp(Vector3 a, Vector3 b, float t){
     lerp(a.z, b.z, t)
   );
 }
-Transform terminal::GetTransform(Vector3 orientation) {
+void terminal::Resolve(Transform* a, Vector3 orientation) {
   const float yaw_rad = orientation.y * std::numbers::pi / 180.0f;
-  Vector3 forward = terminal::Vector3(-std::sin(yaw_rad), 0.0f, -std::cos(yaw_rad)); 
-  return Transform {
-    forward,
-    terminal::Normalize(terminal::Cross(forward, terminal::Vector3(0, 1, 0)))
-  };
+  a->forward = terminal::Vector3(-std::sin(yaw_rad), 0.0f, -std::cos(yaw_rad)); 
+  a->right = terminal::Normalize(terminal::Cross(a->forward, terminal::Vector3(0, 1, 0)));
 }
 glm::vec3 terminal::to_glm(Vector3 a) {
   return glm::vec3(a.x, a.y, a.z);

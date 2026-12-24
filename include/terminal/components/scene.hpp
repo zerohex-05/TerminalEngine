@@ -3,6 +3,7 @@
 // Libraries
 #include "entity.hpp"
 #include <vector>
+#include <functional>
 
 namespace terminal::components {
     class Scene {
@@ -12,7 +13,8 @@ namespace terminal::components {
     public:
         /// Creates a new Scene
         /// - `path` -> File path to the Scene file
-        Scene(const char* path);
+        /// - `type_handle` -> Handles non-terminal types
+        Scene(const char* path, std::function<Entity*(std::string name)> handle_entity);
         ~Scene();
 
         /// Updates the scene and it's components

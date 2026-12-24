@@ -10,11 +10,11 @@ namespace terminal::components {
         /// Stores velocity in Vec3
         Vector3 velocity_;
 
-        /// Creates a new character
+        /// Creates an empty character
         Character();
         /// Creates a new character
-        /// - `opts` -> Options (skeletal) to set
-        Character(SkeletalEntityOpts opts);
+        /// - `path` -> The path to the model file (glb)
+        Character(const char* path);
         ~Character();
 
         // Functions

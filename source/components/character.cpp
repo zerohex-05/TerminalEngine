@@ -8,13 +8,12 @@ using namespace terminal::components;
 
 // Constructors
 Character::Character() { }
-Character::Character(SkeletalEntityOpts opts) : Entity(opts) { }
+Character::Character(const char* path) : Entity(path) { }
 Character::~Character() { }
 
 // Functions
 void Character::Update() {
-    // Move and Slide
-    position_ += velocity_ * Engine::time_.delta_time_;
+    transform_.position += velocity_ * Engine::time_.delta_time_;
     Entity::Update();
 }
 void Character::Draw() {

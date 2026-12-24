@@ -39,8 +39,10 @@ namespace terminal {
   } Vector3;
 
   typedef struct Transform {
-    Vector3 forward;
-    Vector3 right;
+    Transform();
+    
+    Vector3 position, rotation, scale;
+    Vector3 forward, right;
   } Transform;
 
   /// Gets the magnitude of a Vec2
@@ -61,8 +63,10 @@ namespace terminal {
   Vector3 Cross(Vector3 a, Vector3 b);
   /// Performs LERP for a Vector3
   Vector3 Lerp(Vector3 a, Vector3 b, float t);
-  /// Gets a Transform from an Orientation
-  Transform GetTransform(Vector3 orientation);
+  /// Resolves a Transform
+  /// - `a` -> The transform to operate on
+  /// - `orientation` -> The direction to base forward and right on
+  void Resolve(Transform* a, Vector3 orientation);
   /// Converts a Terminal Vec3 to a GLM Vec3
   glm::vec3 to_glm(Vector3 a);
 }
