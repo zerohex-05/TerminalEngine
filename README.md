@@ -6,7 +6,7 @@
 
 > [!NOTE]
 > If you are viewing this repository on GitHub, you are viewing a mirror.
-> The actual repository is located on [My Forgejo Instance](https://git.zerohex.org/StationTeam/Terminal.git),
+> The actual repository is located on [My Forgejo Instance](https://git.zerohex.org/Terminal),
 > but submit issues, prs, and discussions on GitHub.
 
 **;tldr**
