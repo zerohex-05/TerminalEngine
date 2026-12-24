@@ -1,0 +1,4 @@
+[wrap-git]
+url = https://git.zerohex.org/Terminal/OpenGL-Assist.git
+revision = HEAD
+depth = 1
