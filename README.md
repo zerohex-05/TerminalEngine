@@ -1,5 +1,8 @@
+<p align="center"><img align="center" src="./art/icon.png"></p>
 <h1 align="center">Terminal</h1>
 <p align="center">My little engine</p>
+
+---
 
 > [!NOTE]
 > If you are viewing this repository on GitHub, you are viewing a mirror.
@@ -16,7 +19,7 @@ This engine is a project to help me return back to my glory days in C++ with som
 
 ## AI Policy
 AI is currently **Not Allowed**, except for one use case being debugging.
-For more information, read up on the [LLM Policy](./AIPOLICY.md).
+For more information, read up on the [LLM Policy](./AI_POLICY.md).
 
 ## Kanban Board
 Currently, this is **planned**. I will eventually create a Kaneo board once this becomes more developed.
